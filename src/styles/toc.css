@@ -1,0 +1,521 @@
+/**
+ * 公众号阅读增强插件 - 目录样式
+ * 设计基调：简洁、素雅、淡绿为主
+ */
+
+/* 设计 token：集中管理配色 / 圆角 / 缓动，暗色模式统一覆写 */
+.wechat-toc-container {
+  /* 淡绿色主色阶 */
+  --wre-accent: #5b9a6f;
+  --wre-accent-strong: #47845b;
+  --wre-accent-soft: #eef5ef;
+  --wre-accent-softer: #f6faf6;
+  /* 中性色 */
+  --wre-surface: #fcfdfc;
+  --wre-border: #edf1ed;
+  --wre-text: #3a413c;
+  --wre-text-heading: #545c55; /* 一级标题：柔和不压黑 */
+  --wre-text-muted: #79827b;
+  --wre-text-faint: #9aa39c; /* 深层级次要标题，兼顾素雅与可读 */
+  /* 结构 */
+  --wre-radius: 8px;
+  --wre-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 目录容器：默认贴左侧 */
+.wechat-toc-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 280px;
+  background-color: var(--wre-surface);
+  border-right: 1px solid var(--wre-border);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans',
+    'Helvetica Neue', sans-serif;
+  color: var(--wre-text);
+  box-shadow: 1px 0 24px rgba(60, 90, 68, 0.06);
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--wre-ease),
+    width 0.35s var(--wre-ease);
+}
+/* 切换到右侧时翻转定位与描边 */
+.wechat-toc-container.is-right {
+  left: unset;
+  right: 0;
+  border-right: none;
+  border-left: 1px solid var(--wre-border);
+  box-shadow: -1px 0 24px rgba(60, 90, 68, 0.06);
+}
+/* 阅读进度指示器 */
+.wechat-toc-progress-bar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--wre-accent), var(--wre-accent-strong));
+  transition: width 0.15s var(--wre-ease);
+  z-index: 10001;
+}
+
+/* 最小化状态 */
+.wechat-toc-container.wechat-toc-minimized {
+  width: 32px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 标题栏 */
+.wechat-toc-header {
+  padding: 16px 18px 14px;
+  border-bottom: 1px solid var(--wre-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 目录标题：素雅，不加粗不压黑 */
+.wechat-toc-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: var(--wre-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 目录搜索框 */
+.wechat-toc-search {
+  position: relative;
+  padding: 8px 12px 0;
+  flex-shrink: 0;
+}
+.wechat-toc-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 26px 6px 10px;
+  font-size: 13px;
+  color: var(--wre-text);
+  background-color: var(--wre-accent-softer);
+  border: 1px solid var(--wre-border);
+  border-radius: var(--wre-radius);
+  outline: none;
+  transition:
+    border-color 0.2s var(--wre-ease),
+    background-color 0.2s var(--wre-ease);
+}
+.wechat-toc-search-input::placeholder {
+  color: var(--wre-text-faint);
+}
+.wechat-toc-search-input:focus {
+  border-color: var(--wre-accent);
+  background-color: var(--wre-surface);
+}
+.wechat-toc-search-clear {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  line-height: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--wre-text-faint);
+  cursor: pointer;
+  border-radius: 50%;
+  transition:
+    color 0.2s var(--wre-ease),
+    background-color 0.2s var(--wre-ease);
+}
+.wechat-toc-search-clear:hover {
+  color: var(--wre-text);
+  background-color: var(--wre-accent-soft);
+}
+/* 搜索无结果提示 */
+.wechat-toc-empty {
+  padding: 16px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--wre-text-faint);
+}
+/* 最小化状态隐藏搜索框 */
+.wechat-toc-minimized .wechat-toc-search {
+  display: none;
+}
+
+/* 目录内容区域 */
+.wechat-toc-list {
+  overflow-y: auto;
+  flex-grow: 1;
+  height: auto;
+  padding: 8px 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+/* 控制按钮 */
+.wechat-toc-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--wre-text-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  transition:
+    color 0.2s var(--wre-ease),
+    background-color 0.2s var(--wre-ease);
+}
+
+.wechat-toc-button:hover {
+  color: var(--wre-accent-strong);
+  background-color: var(--wre-accent-soft);
+}
+
+/* 最小化按钮 */
+.wechat-toc-minimize {
+  display: block;
+}
+
+.wechat-toc-minimized .wechat-toc-minimize {
+  display: none;
+}
+
+/* 展开按钮 */
+.wechat-toc-expand {
+  display: none;
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px;
+  font-size: 18px;
+}
+
+.wechat-toc-minimized .wechat-toc-expand {
+  display: block;
+}
+
+/* 收起状态下显示的竖向文字 */
+.wechat-toc-vertical-text {
+  display: none;
+  writing-mode: vertical-lr;
+  text-orientation: upright;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--wre-text-muted);
+  margin-top: 60px;
+  letter-spacing: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s var(--wre-ease);
+}
+
+.wechat-toc-vertical-text:hover {
+  color: var(--wre-accent-strong);
+}
+
+.wechat-toc-minimized .wechat-toc-vertical-text {
+  display: block;
+}
+
+/* 目录列表样式 */
+.wechat-toc-container ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.wechat-toc-item {
+  padding: 0;
+  margin: 0;
+  position: relative;
+  width: 100%;
+}
+
+/* 目录链接样式 */
+.wechat-toc-link {
+  display: block;
+  padding: 6px 12px;
+  margin: 1px 8px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--wre-text-muted);
+  font-size: 13px;
+  line-height: 1.55;
+  position: relative;
+  transition:
+    color 0.2s var(--wre-ease),
+    background-color 0.2s var(--wre-ease),
+    padding-left 0.2s var(--wre-ease);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wechat-toc-link:hover {
+  color: var(--wre-accent-strong);
+  background-color: var(--wre-accent-softer);
+}
+
+/* 目录项悬停预览 */
+/* 悬浮预览：fixed 定位脱离面板滚动/裁切上下文，由 JS 在 hover 时按项定位 */
+.wechat-toc-preview {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 300px;
+  background: var(--wre-surface);
+  border: 1px solid var(--wre-border);
+  box-shadow: 0 6px 24px rgba(60, 90, 68, 0.12);
+  padding: 12px 14px;
+  border-radius: var(--wre-radius);
+  font-size: 13px;
+  color: var(--wre-text);
+  z-index: 10002;
+  display: none;
+  max-height: 200px;
+  overflow: hidden;
+  line-height: 1.65;
+  pointer-events: none;
+  transition: opacity 0.2s var(--wre-ease);
+}
+
+/* 预览显示由 JS 控制（fixed 定位需按项坐标摆放），此处不再用 CSS hover 触发 */
+
+/*
+ * 层级体系：字号统一，层级只靠「字色深浅 + 缩进 + 分组间距」区分。
+ * 一级不放大字号——用最深的字色和分组留白建立主次，避免任何一项显得「大而重」。
+ */
+
+/* 一级：最深字色 + 分组上间距，不放大不加粗 */
+.wechat-toc-level-1 > .wechat-toc-link {
+  font-weight: 500;
+  color: var(--wre-text-heading);
+  letter-spacing: 0.2px;
+}
+/* 相邻一级之间留出分组呼吸感（首个不留，避免顶部空档） */
+.wechat-toc-list-level-1 > .wechat-toc-item + .wechat-toc-item {
+  margin-top: 4px;
+}
+
+/* 二级：中性字色 */
+.wechat-toc-level-2 > .wechat-toc-link {
+  font-weight: 400;
+  padding-left: 26px;
+  color: var(--wre-text-muted);
+}
+
+/* 三级：中性字色，更深缩进 */
+.wechat-toc-level-3 > .wechat-toc-link {
+  font-weight: 400;
+  padding-left: 40px;
+  color: var(--wre-text-muted);
+}
+
+/* 四级及以下：最浅字色，仅靠缩进递进 */
+.wechat-toc-level-4 > .wechat-toc-link {
+  font-weight: 400;
+  padding-left: 54px;
+  color: var(--wre-text-faint);
+}
+
+.wechat-toc-level-5 > .wechat-toc-link {
+  font-weight: 400;
+  padding-left: 68px;
+  color: var(--wre-text-faint);
+}
+
+.wechat-toc-level-6 > .wechat-toc-link {
+  font-weight: 400;
+  padding-left: 82px;
+  color: var(--wre-text-faint);
+}
+
+/* 当前活跃项：淡绿底 + 绿字，轻量标示，不用竖条不加粗 */
+.wechat-toc-active > .wechat-toc-link {
+  color: var(--wre-accent-strong);
+  background-color: var(--wre-accent-soft);
+  font-weight: 500;
+}
+
+/* 折叠/展开图标 */
+.wechat-toc-toggle {
+  position: absolute;
+  top: 9px;
+  left: 4px;
+  color: var(--wre-text-faint);
+  cursor: pointer;
+  font-size: 9px;
+  z-index: 1;
+  transition:
+    color 0.2s var(--wre-ease),
+    transform 0.2s var(--wre-ease);
+}
+
+.wechat-toc-toggle:hover {
+  color: var(--wre-accent-strong);
+}
+
+.wechat-toc-level-2 .wechat-toc-toggle {
+  left: 16px;
+}
+
+.wechat-toc-level-3 .wechat-toc-toggle {
+  left: 30px;
+}
+
+.wechat-toc-level-4 .wechat-toc-toggle {
+  left: 44px;
+}
+
+.wechat-toc-level-5 .wechat-toc-toggle {
+  left: 58px;
+}
+
+.wechat-toc-level-6 .wechat-toc-toggle {
+  left: 72px;
+}
+
+/* 隐藏的元素 */
+.wechat-toc-hidden {
+  display: none;
+}
+
+/* 最小化状态下隐藏内容 */
+.wechat-toc-minimized .wechat-toc-title,
+.wechat-toc-minimized .wechat-toc-list,
+.wechat-toc-minimized .wechat-toc-children {
+  display: none;
+}
+
+/* 子目录容器样式调整，减少空白 */
+.wechat-toc-children {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* 目录列表层级样式 */
+.wechat-toc-list-level-0 {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 滚动条样式 */
+.wechat-toc-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.wechat-toc-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.wechat-toc-list::-webkit-scrollbar-thumb {
+  background-color: #d6ddd7;
+  border-radius: 3px;
+}
+
+.wechat-toc-list::-webkit-scrollbar-thumb:hover {
+  background-color: var(--wre-accent);
+}
+
+/* 响应式适配 */
+@media screen and (max-width: 768px) {
+  .wechat-toc-container:not(.wechat-toc-minimized) {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .wechat-toc-preview {
+    display: none !important; /* 小屏幕上禁用预览 */
+  }
+}
+
+/* 暗色模式支持：仅覆写 token，其余样式自动继承 */
+@media (prefers-color-scheme: dark) {
+  .wechat-toc-container {
+    --wre-accent: #7fb894;
+    --wre-accent-strong: #96c9a8;
+    --wre-accent-soft: rgba(127, 184, 148, 0.14);
+    --wre-accent-softer: rgba(127, 184, 148, 0.08);
+    --wre-surface: #222623;
+    --wre-border: #333934;
+    --wre-text: #e2e6e3;
+    --wre-text-heading: #c3cbc5; /* 一级标题：柔和不刺眼 */
+    --wre-text-muted: #a6b0a8;
+    --wre-text-faint: #7c857e;
+    box-shadow: -1px 0 24px rgba(0, 0, 0, 0.3);
+  }
+
+  .wechat-toc-preview {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .wechat-toc-list::-webkit-scrollbar-thumb {
+    background-color: #414841;
+  }
+
+  .wechat-toc-list::-webkit-scrollbar-thumb:hover {
+    background-color: var(--wre-accent);
+  }
+}
+
+/* 添加二维码悬浮框样式 */
+.wechat-toc-qrcode-container {
+  position: fixed;
+  right: 40px;
+  top: 100px;
+  width: 150px;
+  height: 150px;
+  padding: 8px;
+  background: #fcfdfc;
+  border: 1px solid #edf1ed;
+  box-shadow: 0 6px 24px rgba(60, 90, 68, 0.14);
+  border-radius: 12px;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.wechat-toc-qrcode-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(60, 90, 68, 0.2);
+}
+.wechat-toc-qrcode-container.is-right {
+  right: unset;
+  left: 40px;
+}
+.wechat-toc-qrcode-container canvas {
+  border-radius: 4px;
+}
