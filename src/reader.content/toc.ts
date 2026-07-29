@@ -4,6 +4,7 @@
 
 import type { TocItem } from '../types'
 import { generateId, getElementText } from '../utils/dom'
+import { VISUAL_LEVEL_ATTR } from '../utils/visualHeadings'
 
 /**
  * 从标题元素数组生成目录树
@@ -14,19 +15,26 @@ export function buildTocTree(headings: HTMLElement[]): TocItem[] {
   if (!headings.length)
     return []
 
-  // 按照在文档中出现的顺序排序标题
+  // 按文档顺序排序。不能用 getBoundingClientRect().top：公众号正文初始为
+  // visibility:hidden，此时所有元素的 top 都是 0，排序会退化成不稳定的原序。
   headings.sort((a, b) => {
-    const posA = a.getBoundingClientRect().top
-    const posB = b.getBoundingClientRect().top
-    return posA - posB
+    const relation = a.compareDocumentPosition(b)
+    if (relation & Node.DOCUMENT_POSITION_FOLLOWING)
+      return -1
+    if (relation & Node.DOCUMENT_POSITION_PRECEDING)
+      return 1
+    return 0
   })
 
   // 为每个标题创建基础目录项，同时过滤掉空标题
   const items: TocItem[] = []
 
   for (const heading of headings) {
-    // 获取标题级别
-    const level = Number.parseInt(heading.tagName.substring(1), 10)
+    // 获取标题级别：视觉标题没有 hN 标签名可用，层级由识别阶段推断后写在属性上
+    const visualLevel = heading.getAttribute(VISUAL_LEVEL_ATTR)
+    const level = visualLevel
+      ? Number.parseInt(visualLevel, 10)
+      : Number.parseInt(heading.tagName.substring(1), 10)
 
     // 获取标题文本
     const text = getElementText(heading)
