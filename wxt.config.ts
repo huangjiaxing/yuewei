@@ -8,9 +8,16 @@ export default defineConfig({
   modules: [`@wxt-dev/module-vue`, `@wxt-dev/webextension-polyfill`],
   manifest: ({ mode }) => ({
     name: `公众号阅读增强器`,
-    icons: {
-      128: mode === `development` ? `/icon/icon96-gray.png` : `/icon/icon96.png`,
-    },
+    // 开发模式用灰度图标，便于和商店安装的正式版区分
+    icons: (() => {
+      const suffix = mode === `development` ? `-gray` : ``
+      return {
+        16: `/icon/icon16${suffix}.png`,
+        32: `/icon/icon32${suffix}.png`,
+        48: `/icon/icon48${suffix}.png`,
+        128: `/icon/icon128${suffix}.png`,
+      }
+    })(),
     permissions: [`storage`, `tabs`],
     web_accessible_resources: [
       {

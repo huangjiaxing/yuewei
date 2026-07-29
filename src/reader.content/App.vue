@@ -8,6 +8,7 @@ import { computed, onMounted, onUnmounted, ref, toRaw } from 'vue'
 import { useSettings } from '../composable/config'
 import { addClass, createElement, findHeadings, removeClass, scrollToElement, toggleClass } from '../utils/dom'
 import { getReadingPosition } from '../utils/storage'
+import { findVisualHeadings } from '../utils/visualHeadings'
 import { destroyImageViewer, initImageViewer } from './imageViewer'
 import { destroyLinkifier, initLinkifier } from './linkifier'
 import { destroyScrollObserver, initScrollObserver } from './observer'
@@ -85,11 +86,18 @@ function buildToc() {
   }
 
   // 识别文章中的标题
-  const headingElements = findHeadings(
+  let headingElements = findHeadings(
     articleContainer,
     settings.value.minLevel,
     settings.value.maxLevel,
   )
+
+  // 回退：秀米/壹伴等排版器产出的正文没有 h1-h6，标题靠字号+颜色+加粗表达，
+  // 这类文章语义识别取不到任何标题，改用视觉特征识别。
+  if (headingElements.length === 0) {
+    console.log(`未找到语义标题(h1-h6)，尝试按视觉特征识别`)
+    headingElements = findVisualHeadings(articleContainer, settings.value.maxLevel)
+  }
 
   if (headingElements.length === 0) {
     console.warn(`未找到标题元素`)
@@ -370,6 +378,16 @@ const TocItemList = defineComponent({
     }
   },
 })
+// 当前可见的悬浮预览。目录是嵌套结构，mouseenter 会沿祖先链逐级触发，
+// 若不做互斥，悬停子标题时父标题的预览会同时留在屏幕上造成重叠。
+let activePreview: HTMLElement | null = null
+function hideActivePreview() {
+  if (activePreview) {
+    activePreview.style.display = `none`
+    activePreview = null
+  }
+}
+
 const TocItemItem = defineComponent({
   name: `TocItemItem`,
   props: {
@@ -385,20 +403,24 @@ const TocItemItem = defineComponent({
   },
   setup(props) {
     const itemRef = ref<HTMLElement | null>(null)
+    const linkRef = ref<HTMLElement | null>(null)
     const toggleIconRef = ref<HTMLElement | null>(null)
     const previewRef = ref<HTMLElement | null>(null)
     // 悬浮预览：fixed 定位，按目录项坐标摆到面板外侧，并做视口边界钳制
     function showPreview() {
       const preview = previewRef.value
-      const item = itemRef.value
-      if (!preview || !item)
+      const link = linkRef.value
+      if (!preview || !link)
         return
-      const container = item.closest(`.wechat-toc-container`) as HTMLElement | null
+      const container = link.closest(`.wechat-toc-container`) as HTMLElement | null
       if (!container)
         return
+      // 同一时刻只允许一个预览可见，避免父子层级预览叠在一起
+      hideActivePreview()
+      activePreview = preview
       const gap = 8
       const containerRect = container.getBoundingClientRect()
-      const itemRect = item.getBoundingClientRect()
+      const itemRect = link.getBoundingClientRect()
 
       // 先显示以便测量真实宽高
       preview.style.display = `block`
@@ -428,14 +450,21 @@ const TocItemItem = defineComponent({
       preview.style.left = `${left}px`
     }
     function hidePreview() {
-      if (previewRef.value)
+      if (previewRef.value) {
         previewRef.value.style.display = `none`
+        if (activePreview === previewRef.value)
+          activePreview = null
+      }
     }
-    function onToggleIconClick() {
+    function onToggleIconClick(e: MouseEvent) {
+      // 阻止冒泡，避免同时触发父级目录项的点击/跳转
+      e.preventDefault()
+      e.stopPropagation()
       // 切换子项的展开状态
       toggleItemExpansion(props.item)
       toggleClass(toggleIconRef.value!, `expanded`, props.item.isExpanded)
       toggleClass(toggleIconRef.value!, `collapsed`, !props.item.isExpanded)
+      toggleIconRef.value!.title = props.item.isExpanded ? `收起子目录` : `展开子目录`
       // 找到子目录列表
       const childList = itemRef.value!.querySelector(`ul`)
       if (childList) {
@@ -455,17 +484,28 @@ const TocItemItem = defineComponent({
       // 获取预览内容（从标题下方提取一部分文本）
       const previewText = getPreviewContent(props.item.element)
       return (
-        <li ref={itemRef} class={className} data-id={props.item.id} onMouseenter={() => showPreview()} onMouseleave={() => hidePreview()}>
+        <li ref={itemRef} class={className} data-id={props.item.id}>
           {
             props.item.children && props.item.children.length > 0
               ? (
-                  <span ref={toggleIconRef} class={toggleIconClassName} onClick={() => onToggleIconClick()}>
-                    {props.item.isExpanded ? `▼` : `▶`}
-                  </span>
+                  <span
+                    ref={toggleIconRef}
+                    class={toggleIconClassName}
+                    title={props.item.isExpanded ? `收起子目录` : `展开子目录`}
+                    onClick={(e: MouseEvent) => onToggleIconClick(e)}
+                  />
                 )
               : null
           }
-          <a href={`#${props.item.id}`} class="wechat-toc-link" onClick={(e: any) => onItemClick(e)}>
+          {/* 预览绑在链接而非 li 上：li 包含子目录，绑在 li 上会导致悬停子项时父项预览也弹出 */}
+          <a
+            ref={linkRef}
+            href={`#${props.item.id}`}
+            class="wechat-toc-link"
+            onClick={(e: any) => onItemClick(e)}
+            onMouseenter={() => showPreview()}
+            onMouseleave={() => hidePreview()}
+          >
             {props.item.text}
           </a>
           <div ref={previewRef} class="wechat-toc-preview">{previewText}</div>
