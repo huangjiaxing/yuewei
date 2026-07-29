@@ -1,21 +1,39 @@
 export default defineUnlistedScript(() => {
   const btn = document.createElement(`button`)
   btn.id = `we-toc-up-to-top-btn`
-  btn.textContent = `↑ 返回顶部`
+  btn.type = `button`
+  btn.title = `返回顶部`
+  btn.setAttribute(`aria-label`, `返回顶部`)
+  // 纯箭头图标，不带文案，减少对正文的视觉干扰
+  btn.textContent = `↑`
   Object.assign(btn.style, {
     position: `fixed`,
-    bottom: `30px`,
-    right: `30px`,
-    padding: `8px 12px`,
-    backgroundColor: `#07C160`,
-    color: `#fff`,
-    border: `none`,
-    borderRadius: `6px`,
+    bottom: `32px`,
+    right: `32px`,
+    width: `36px`,
+    height: `36px`,
+    padding: `0`,
+    backgroundColor: `#fff`,
+    color: `#6b7280`,
+    border: `1px solid #e5e7eb`,
+    borderRadius: `50%`,
     cursor: `pointer`,
-    fontSize: `14px`,
-    boxShadow: `0 2px 6px rgba(0,0,0,0.2)`,
-    zIndex: 9999,
+    fontSize: `16px`,
+    lineHeight: `1`,
+    zIndex: `9999`,
     display: `none`,
+    alignItems: `center`,
+    justifyContent: `center`,
+    transition: `color 0.2s, border-color 0.2s`,
+  })
+
+  btn.addEventListener(`mouseenter`, () => {
+    btn.style.color = `#374151`
+    btn.style.borderColor = `#d1d5db`
+  })
+  btn.addEventListener(`mouseleave`, () => {
+    btn.style.color = `#6b7280`
+    btn.style.borderColor = `#e5e7eb`
   })
 
   btn.addEventListener(`click`, () => {
@@ -25,6 +43,6 @@ export default defineUnlistedScript(() => {
   document.body.appendChild(btn)
 
   window.addEventListener(`scroll`, () => {
-    btn.style.display = window.scrollY > 200 ? `block` : `none`
+    btn.style.display = window.scrollY > 200 ? `flex` : `none`
   })
 })

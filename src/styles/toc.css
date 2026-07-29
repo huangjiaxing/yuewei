@@ -20,6 +20,9 @@
   /* 结构 */
   --wre-radius: 8px;
   --wre-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  /* 目录行：左侧箭头槽宽度 + 每级缩进步长 */
+  --wre-toc-gutter: 16px;
+  --wre-toc-indent: 14px;
 }
 
 /* 目录容器：默认贴左侧 */
@@ -205,19 +208,15 @@
   display: none;
 }
 
-/* 展开按钮 */
+/* 展开按钮：收起态才出现，静态定位以免压到标题栏的下边框 */
 .wechat-toc-expand {
   display: none;
-  position: absolute;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 4px;
-  font-size: 18px;
 }
 
 .wechat-toc-minimized .wechat-toc-expand {
-  display: block;
+  display: flex;
+  margin: 0 auto;
+  font-size: 16px;
 }
 
 /* 收起状态下显示的竖向文字 */
@@ -259,10 +258,11 @@
 }
 
 /* 目录链接样式 */
+/* 左侧留出 gutter 给展开箭头，避免 hover 背景把箭头盖住 */
 .wechat-toc-link {
   display: block;
   padding: 6px 12px;
-  margin: 1px 8px;
+  margin: 1px 8px 1px calc(8px + var(--wre-toc-gutter) + var(--wre-level-offset, 0px));
   border-radius: 6px;
   text-decoration: none;
   color: var(--wre-text-muted);
@@ -325,35 +325,45 @@
 }
 
 /* 二级：中性字色 */
+.wechat-toc-level-2 {
+  --wre-level-offset: var(--wre-toc-indent);
+}
 .wechat-toc-level-2 > .wechat-toc-link {
   font-weight: 400;
-  padding-left: 26px;
   color: var(--wre-text-muted);
 }
 
 /* 三级：中性字色，更深缩进 */
+.wechat-toc-level-3 {
+  --wre-level-offset: calc(var(--wre-toc-indent) * 2);
+}
 .wechat-toc-level-3 > .wechat-toc-link {
   font-weight: 400;
-  padding-left: 40px;
   color: var(--wre-text-muted);
 }
 
 /* 四级及以下：最浅字色，仅靠缩进递进 */
+.wechat-toc-level-4 {
+  --wre-level-offset: calc(var(--wre-toc-indent) * 3);
+}
 .wechat-toc-level-4 > .wechat-toc-link {
   font-weight: 400;
-  padding-left: 54px;
   color: var(--wre-text-faint);
 }
 
+.wechat-toc-level-5 {
+  --wre-level-offset: calc(var(--wre-toc-indent) * 4);
+}
 .wechat-toc-level-5 > .wechat-toc-link {
   font-weight: 400;
-  padding-left: 68px;
   color: var(--wre-text-faint);
 }
 
+.wechat-toc-level-6 {
+  --wre-level-offset: calc(var(--wre-toc-indent) * 5);
+}
 .wechat-toc-level-6 > .wechat-toc-link {
   font-weight: 400;
-  padding-left: 82px;
   color: var(--wre-text-faint);
 }
 
@@ -364,42 +374,46 @@
   font-weight: 500;
 }
 
-/* 折叠/展开图标 */
+/*
+ * 折叠/展开图标：落在链接左侧预留的 gutter 槽里，与 hover 背景不重叠。
+ * 折叠态朝右、展开态朝下，靠 rotate 过渡而非替换字符。
+ */
 .wechat-toc-toggle {
   position: absolute;
-  top: 9px;
-  left: 4px;
+  top: 7px;
+  left: calc(8px + var(--wre-level-offset, 0px));
+  width: var(--wre-toc-gutter);
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: var(--wre-text-faint);
   cursor: pointer;
-  font-size: 9px;
+  border-radius: 4px;
   z-index: 1;
   transition:
     color 0.2s var(--wre-ease),
-    transform 0.2s var(--wre-ease);
+    background-color 0.2s var(--wre-ease);
+}
+
+/* 用 CSS 三角形绘制箭头，避免字形在不同平台上大小不一 */
+.wechat-toc-toggle::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 3.5px 0 3.5px 5px;
+  border-color: transparent transparent transparent currentcolor;
+  transition: transform 0.2s var(--wre-ease);
+}
+
+.wechat-toc-toggle.expanded::before {
+  transform: rotate(90deg);
 }
 
 .wechat-toc-toggle:hover {
   color: var(--wre-accent-strong);
-}
-
-.wechat-toc-level-2 .wechat-toc-toggle {
-  left: 16px;
-}
-
-.wechat-toc-level-3 .wechat-toc-toggle {
-  left: 30px;
-}
-
-.wechat-toc-level-4 .wechat-toc-toggle {
-  left: 44px;
-}
-
-.wechat-toc-level-5 .wechat-toc-toggle {
-  left: 58px;
-}
-
-.wechat-toc-level-6 .wechat-toc-toggle {
-  left: 72px;
+  background-color: var(--wre-accent-soft);
 }
 
 /* 隐藏的元素 */
@@ -407,11 +421,21 @@
   display: none;
 }
 
-/* 最小化状态下隐藏内容 */
+/*
+ * 最小化状态下隐藏内容。
+ * 标题栏整体隐藏：其内容（标题、最小化按钮）此时都不可见，
+ * 只剩一条 border-bottom 横在展开图标上，视觉上像是图标被划了一道线。
+ */
+.wechat-toc-minimized .wechat-toc-header,
 .wechat-toc-minimized .wechat-toc-title,
 .wechat-toc-minimized .wechat-toc-list,
 .wechat-toc-minimized .wechat-toc-children {
   display: none;
+}
+
+/* 收起态给展开图标留出顶部呼吸空间 */
+.wechat-toc-minimized {
+  padding-top: 12px;
 }
 
 /* 子目录容器样式调整，减少空白 */
