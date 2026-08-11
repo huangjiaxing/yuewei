@@ -1,4 +1,5 @@
 import type { ReadingPosition } from '../types'
+import { storage } from 'wxt/utils/storage'
 
 /**
  * 保存用户上次阅读位置

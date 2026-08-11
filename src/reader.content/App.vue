@@ -7,6 +7,7 @@ import { readingTime } from 'reading-time-estimator'
 import { computed, onMounted, onUnmounted, ref, toRaw } from 'vue'
 import { useSettings } from '../composable/config'
 import { addClass, createElement, findHeadings, removeClass, scrollToElement, toggleClass } from '../utils/dom'
+import { copyMarkdownToClipboard, exportHTML, exportMarkdown, exportMarkdownZip, exportPDF } from '../utils/export'
 import { getReadingPosition } from '../utils/storage'
 import { findVisualHeadings } from '../utils/visualHeadings'
 import { destroyImageViewer, initImageViewer } from './imageViewer'
@@ -273,10 +274,222 @@ function createQrCode() {
   // 生成二维码
   const qrCodeCanvas = createElement(`canvas`)
   qrCodeContainer.appendChild(qrCodeCanvas)
-  QRCode.toCanvas(qrCodeCanvas, window.location.href, { width: 150 }, (error: any) => {
+  QRCode.toCanvas(qrCodeCanvas, window.location.href, { width: 140 }, (error: any) => {
     if (error)
       console.error(`二维码生成失败:`, error)
   })
+
+  // 添加复制链接按钮
+  const copyLinkButton = createElement(`button`, {
+    class: `wechat-toc-copy-link-btn`,
+    title: `复制精简链接`,
+  })
+  copyLinkButton.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg><span>复制链接</span>`
+  copyLinkButton.addEventListener(`click`, copyCleanUrl)
+  qrCodeContainer.appendChild(copyLinkButton)
+
+  // 添加导出按钮（包一层相对定位容器，让下拉菜单以按钮为基准向下展开）
+  const exportWrapper = createElement(`div`, {
+    class: `wechat-toc-export-wrapper`,
+  })
+  const exportButton = createElement(`button`, {
+    class: `wechat-toc-export-btn`,
+    title: `导出文章`,
+  })
+  exportButton.innerHTML = `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2z"/></svg><span class="wre-label">导出</span><svg class="wre-chevron" viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>`
+  exportButton.addEventListener(`click`, toggleExportMenu)
+  exportWrapper.appendChild(exportButton)
+
+  // 添加导出菜单
+  const exportMenu = createElement(`div`, {
+    class: `wechat-toc-export-menu wechat-toc-hidden`,
+  })
+  exportMenu.innerHTML = `
+    <button class="wechat-toc-export-menu-item" data-action="copy-markdown">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+      复制 Markdown
+    </button>
+    <button class="wechat-toc-export-menu-item" data-action="export-markdown">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+      导出 Markdown
+    </button>
+    <button class="wechat-toc-export-menu-item" data-action="export-markdown-zip">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V6h5.17l2 2H20v10z"/></svg>
+      导出 Markdown (ZIP)
+    </button>
+    <button class="wechat-toc-export-menu-item" data-action="export-pdf">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z"/></svg>
+      导出 PDF
+    </button>
+    <button class="wechat-toc-export-menu-item" data-action="export-html">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+      导出 HTML
+    </button>
+  `
+  exportMenu.addEventListener(`click`, handleExportMenuClick)
+  exportWrapper.appendChild(exportMenu)
+  qrCodeContainer.appendChild(exportWrapper)
+}
+function copyCleanUrl() {
+  try {
+    const url = new URL(window.location.href)
+
+    // 判断链接类型
+    // 短链接格式：/s/<hash>，路径自带标识，去掉所有参数
+    if (url.pathname.match(/^\/s\/[\w-]+$/)) {
+      const cleanUrl = `${url.origin}${url.pathname}`
+      navigator.clipboard.writeText(cleanUrl).then(() => {
+        showCopySuccess()
+        console.log(`链接已复制:`, cleanUrl)
+      }).catch((error: any) => {
+        console.error(`复制链接失败:`, error)
+      })
+      return
+    }
+
+    // 长链接格式：/s?参数，只保留核心参数，去掉 hash 和追踪参数
+    if (url.pathname === `/s`) {
+      const essentialParams = [`__biz`, `mid`, `idx`, `sn`]
+      const cleanParams = essentialParams
+        .map((key) => {
+          const value = url.searchParams.get(key)
+          return value ? `${key}=${value}` : null
+        })
+        .filter(Boolean)
+        .join(`&`)
+
+      const cleanUrl = cleanParams
+        ? `${url.origin}${url.pathname}?${cleanParams}`
+        : `${url.origin}${url.pathname}`
+
+      navigator.clipboard.writeText(cleanUrl).then(() => {
+        showCopySuccess()
+        console.log(`链接已复制:`, cleanUrl)
+      }).catch((error: any) => {
+        console.error(`复制链接失败:`, error)
+      })
+      return
+    }
+
+    // 兜底：其他格式直接复制完整 URL（去 hash）
+    const cleanUrl = `${url.origin}${url.pathname}${url.search}`
+    navigator.clipboard.writeText(cleanUrl).then(() => {
+      showCopySuccess()
+      console.log(`链接已复制:`, cleanUrl)
+    }).catch((error: any) => {
+      console.error(`复制链接失败:`, error)
+    })
+  }
+  catch (error) {
+    console.error(`生成精简链接失败:`, error)
+  }
+}
+
+function showCopySuccess() {
+  const targets = document.getElementsByTagName(`wechat-toc`)
+  const btn = targets[0]?.shadowRoot?.querySelector(`.wechat-toc-copy-link-btn`) as HTMLElement
+  if (btn) {
+    const originalTitle = btn.title
+    btn.title = `已复制！`
+    btn.style.color = `var(--wre-accent-strong)`
+    setTimeout(() => {
+      btn.title = originalTitle
+      btn.style.color = ``
+    }, 2000)
+  }
+}
+function toggleExportMenu(e: Event) {
+  e.stopPropagation()
+  const targets = document.getElementsByTagName(`wechat-toc`)
+  const shadowRoot = targets[0]?.shadowRoot
+  const menu = shadowRoot?.querySelector(`.wechat-toc-export-menu`) as HTMLElement
+  const wrapper = shadowRoot?.querySelector(`.wechat-toc-export-wrapper`) as HTMLElement
+  if (menu) {
+    toggleClass(menu, `wechat-toc-hidden`)
+    if (wrapper)
+      toggleClass(wrapper, `is-open`)
+  }
+}
+function closeExportMenu() {
+  const targets = document.getElementsByTagName(`wechat-toc`)
+  const shadowRoot = targets[0]?.shadowRoot
+  const menu = shadowRoot?.querySelector(`.wechat-toc-export-menu`) as HTMLElement
+  const wrapper = shadowRoot?.querySelector(`.wechat-toc-export-wrapper`) as HTMLElement
+  if (menu && !menu.classList.contains(`wechat-toc-hidden`)) {
+    addClass(menu, `wechat-toc-hidden`)
+    if (wrapper)
+      removeClass(wrapper, `is-open`)
+  }
+}
+async function handleExportMenuClick(e: Event) {
+  const target = e.target as HTMLElement
+  const button = target.closest(`.wechat-toc-export-menu-item`) as HTMLElement
+  if (!button)
+    return
+
+  const action = button.getAttribute(`data-action`)
+  if (!action)
+    return
+
+  // 显示加载状态
+  const originalText = button.innerHTML
+  button.innerHTML = `<span style="display: inline-block; animation: spin 1s linear infinite;">⏳</span> 处理中...`
+  button.disabled = true
+
+  try {
+    switch (action) {
+      case `copy-markdown`:
+        await copyMarkdownToClipboard()
+        showToast(`Markdown 已复制到剪贴板`)
+        break
+      case `export-markdown`:
+        await exportMarkdown()
+        showToast(`Markdown 文件已导出`)
+        break
+      case `export-markdown-zip`:
+        await exportMarkdownZip()
+        showToast(`Markdown ZIP 已导出`)
+        break
+      case `export-pdf`:
+        await exportPDF()
+        showToast(`PDF 已导出`)
+        break
+      case `export-html`:
+        await exportHTML()
+        showToast(`HTML 已导出`)
+        break
+    }
+    closeExportMenu()
+  }
+  catch (error) {
+    console.error(`导出失败:`, error)
+    showToast(`导出失败，请查看控制台`, true)
+  }
+  finally {
+    button.innerHTML = originalText
+    button.disabled = false
+  }
+}
+function showToast(message: string, isError = false) {
+  const targets = document.getElementsByTagName(`wechat-toc`)
+  const shadowRoot = targets[0]?.shadowRoot
+  if (!shadowRoot)
+    return
+
+  const toast = createElement(`div`, {
+    class: `wechat-toc-toast${isError ? ` is-error` : ``}`,
+  })
+  toast.textContent = message
+  shadowRoot.appendChild(toast)
+
+  // 触发动画
+  setTimeout(() => addClass(toast, `show`), 10)
+
+  // 3秒后移除
+  setTimeout(() => {
+    removeClass(toast, `show`)
+    setTimeout(() => toast.remove(), 300)
+  }, 3000)
 }
 // remove qrcode
 function removeQrCode() {
@@ -312,9 +525,13 @@ onMounted(async () => {
   initImageViewer()
   createQrCode()
   addReadingTime()
+
+  // 点击外部关闭导出菜单
+  document.addEventListener(`click`, closeExportMenu)
 })
 onUnmounted(() => {
   cleanup()
+  document.removeEventListener(`click`, closeExportMenu)
 })
 
 function expandTocPanel() {

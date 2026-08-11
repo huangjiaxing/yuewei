@@ -1,0 +1,9 @@
+shellEmulator: true
+
+trustPolicy: no-downgrade
+
+allowBuilds:
+  core-js: set this to true or false
+  esbuild: true
+  simple-git-hooks: false
+  spawn-sync: false

@@ -1,0 +1,2817 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content="better-harness codex-html" />
+    <title>Harness 洞察 · Refined-WeChat-Reader</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #111315;
+        --panel: #1a1d20;
+        --panel-2: #21252a;
+        --line: #31363d;
+        --text: #f5f7fa;
+        --muted: #9aa3ad;
+        --blue: #6cb8ff;
+        --blue-2: #1b6ca8;
+        --orange: #ff9a5a;
+        --green: #53d69b;
+        --red: #ff6b6b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: var(--bg);
+        scroll-behavior: smooth;
+      }
+      .cjk-phrase {
+        white-space: nowrap;
+      }
+      body {
+        margin: 0;
+        min-width: 320px;
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at 12% -10%, #22364a 0, transparent 34rem), var(--bg);
+        line-height: 1.55;
+      }
+      .sr-only {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+      }
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.22;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 28px 28px;
+      }
+      main {
+        position: relative;
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 52px 0 88px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      .eyebrow,
+      .label {
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 190px;
+        gap: 36px;
+        align-items: end;
+        min-height: 270px;
+        padding: 42px;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background: linear-gradient(135deg, rgba(36, 43, 51, 0.96), rgba(21, 24, 27, 0.94));
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
+      }
+      .hero h1 {
+        margin: 12px 0 10px;
+        font-size: clamp(42px, 7vw, 82px);
+        line-height: 0.96;
+        letter-spacing: -0.055em;
+      }
+      .hero p {
+        max-width: 760px;
+        margin-bottom: 22px;
+        color: #c9d0d8;
+        font-size: 18px;
+      }
+      .hero-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .score-orbit {
+        width: 174px;
+        aspect-ratio: 1;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        border: 14px solid #343a41;
+        border-top-color: var(--blue);
+        border-right-color: var(--blue-2);
+        border-radius: 50%;
+        background: #1a2026;
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+      .score-orbit strong {
+        font-size: 44px;
+        line-height: 1;
+      }
+      .score-orbit > span {
+        width: 110px;
+        margin-top: 7px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 26px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        color: #d4dae0;
+        background: #30353b;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .pill.accent {
+        color: #c9e8ff;
+        background: #164e75;
+      }
+      .pill.good {
+        color: #c9f9e5;
+        background: #165c43;
+      }
+      .pill.warning {
+        color: #ffe1c8;
+        background: #754322;
+      }
+      .pill.danger {
+        color: #ffd4d4;
+        background: #762e31;
+      }
+      .pill.muted,
+      .pill.neutral {
+        color: #c8cdd3;
+        background: #34383d;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin: 18px 0 54px;
+      }
+      .metric {
+        min-height: 126px;
+        padding: 22px 24px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: rgba(30, 34, 38, 0.9);
+      }
+      .metric > span,
+      .metric > small {
+        display: block;
+        color: var(--muted);
+      }
+      .metric > strong {
+        display: block;
+        margin: 5px 0 2px;
+        font-size: 34px;
+        line-height: 1.1;
+      }
+      .metric > small {
+        font-size: 12px;
+      }
+      .section {
+        margin-top: 64px;
+        scroll-margin-top: 24px;
+      }
+      .section-heading {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        align-items: end;
+        margin-bottom: 20px;
+      }
+      .section-heading h2 {
+        margin: 5px 0 0;
+        font-size: 30px;
+        letter-spacing: -0.025em;
+      }
+      .section-heading > p {
+        max-width: 420px;
+        margin: 0;
+        color: var(--muted);
+        text-align: right;
+        font-size: 14px;
+      }
+      .dimension-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .dimension-card {
+        min-height: 230px;
+        padding: 19px;
+        border: 1px solid var(--line);
+        border-radius: 19px;
+        background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      }
+      .dimension-top {
+        display: flex;
+        min-height: 52px;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: flex-start;
+        font-weight: 700;
+      }
+      .score-line {
+        display: flex;
+        align-items: baseline;
+        gap: 4px;
+        margin-top: 14px;
+      }
+      .score-line strong {
+        font-size: 34px;
+      }
+      .score-line span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .track {
+        height: 8px;
+        margin: 8px 0 16px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #30353a;
+      }
+      .track i {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--blue-2), var(--blue));
+      }
+      .dimension-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .activity-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.8fr) minmax(230px, 0.7fr);
+        gap: 14px;
+      }
+      .activity-panel,
+      .subpanel,
+      .finding,
+      .custom-grid article,
+      .evidence-grid,
+      .evidence-note {
+        border: 1px solid var(--line);
+        border-radius: 19px;
+        background: var(--panel);
+      }
+      .activity-panel {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        justify-content: center;
+        padding: 22px;
+        overflow: hidden;
+      }
+      .heat-scroll {
+        width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        padding-bottom: 8px;
+      }
+      .heatmap,
+      .heat-axis {
+        display: grid;
+        grid-template-columns: repeat(var(--heat-days), minmax(13px, 1fr));
+        column-gap: 4px;
+        min-width: var(--heat-min-width);
+      }
+      .heatmap {
+        align-items: center;
+      }
+      .heat-cell {
+        width: 13px;
+        height: 13px;
+        justify-self: center;
+        border-radius: 3px;
+        background: #2b3035;
+      }
+      .heat-cell.l1 {
+        background: #174d70;
+      }
+      .heat-cell.l2 {
+        background: #206f9e;
+      }
+      .heat-cell.l3 {
+        background: #319bd1;
+      }
+      .heat-cell.l4 {
+        background: #70c9ff;
+      }
+      .heat-axis {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .heat-tick {
+        justify-self: center;
+        white-space: nowrap;
+      }
+      .heat-tick.first {
+        justify-self: start;
+      }
+      .heat-tick.last {
+        justify-self: end;
+      }
+      .heatmap-empty {
+        color: var(--muted);
+      }
+      .stacked-metrics {
+        display: grid;
+        gap: 14px;
+      }
+      .stacked-metrics .metric {
+        min-height: 0;
+      }
+      .two-column {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .subpanel {
+        padding: 22px;
+      }
+      .subpanel h3 {
+        font-size: 15px;
+      }
+      .usage-list {
+        display: grid;
+        gap: 12px;
+      }
+      .usage-row {
+        display: grid;
+        grid-template-columns: minmax(100px, 0.75fr) 1fr 52px;
+        gap: 12px;
+        align-items: center;
+        font-size: 12px;
+      }
+      .usage-row > span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .usage-row i {
+        height: 7px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #30353a;
+      }
+      .usage-row b {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--blue-2), var(--blue));
+      }
+      .usage-row strong {
+        text-align: right;
+      }
+      .finding-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .finding-card {
+        min-width: 0;
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 19px;
+        background: linear-gradient(180deg, #1c2329, var(--panel));
+      }
+      .finding-card-main {
+        display: grid;
+        gap: 10px;
+      }
+      .finding-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .finding-card h3 {
+        min-height: 2.8em;
+        margin: 0;
+        display: -webkit-box;
+        overflow: hidden;
+        font-size: 17px;
+        line-height: 1.4;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+      }
+      .finding-preview {
+        margin: 0;
+        color: #c7ced6;
+        display: -webkit-box;
+        overflow: hidden;
+        font-size: 13px;
+        line-height: 1.55;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+      }
+      .finding-actions,
+      .dialog-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: auto;
+        padding-top: 16px;
+      }
+      .action-button {
+        min-height: 38px;
+        padding: 8px 13px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        color: var(--text);
+        background: #30363d;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .action-button:hover {
+        filter: brightness(1.12);
+      }
+      .action-button:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+      .action-button.secondary {
+        color: #cceaff;
+        border-color: #286d9b;
+        background: #164e75;
+      }
+      .action-button.ghost {
+        color: #d4dae0;
+        border-color: var(--line);
+        background: transparent;
+      }
+      .finding-dialog,
+      .manual-copy-dialog {
+        width: min(880px, calc(100vw - 32px));
+        max-height: calc(100vh - 32px);
+        overflow: auto;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        color: var(--text);
+        background: var(--panel);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+      }
+      .finding-dialog::backdrop,
+      .manual-copy-dialog::backdrop {
+        background: rgba(4, 8, 12, 0.72);
+      }
+      .dialog-heading {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: flex-start;
+      }
+      .dialog-heading h3 {
+        margin: 6px 0 0;
+        font-size: 24px;
+      }
+      .dialog-section {
+        margin-top: 18px;
+      }
+      .dialog-section p {
+        margin: 7px 0 0;
+        color: #d1d7de;
+      }
+      .dialog-section ol,
+      .dialog-section ul {
+        margin: 8px 0 0;
+        padding-left: 22px;
+        color: #d1d7de;
+      }
+      .manual-copy-dialog textarea {
+        width: 100%;
+        min-height: 260px;
+        margin-top: 14px;
+        padding: 14px;
+        resize: vertical;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--text);
+        background: #11161b;
+        font:
+          13px/1.5 ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+      }
+      .no-js .finding-actions,
+      .no-js .manual-copy-dialog {
+        display: none !important;
+      }
+      .no-js .finding-dialog:not([open]) {
+        display: block;
+        position: static;
+        width: auto;
+        max-height: none;
+        margin-top: 16px;
+        box-shadow: none;
+      }
+      .suggestion-block {
+        margin-top: 28px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .suggestion-heading {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        align-items: end;
+        margin-bottom: 14px;
+      }
+      .suggestion-heading h3 {
+        margin: 4px 0 0;
+        font-size: 20px;
+      }
+      .suggestion-heading p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .suggestion-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+      }
+      .suggestion {
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: linear-gradient(180deg, #1b252d, var(--panel));
+      }
+      .suggestion-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .suggestion h3 {
+        margin: 13px 0 7px;
+        font-size: 16px;
+      }
+      .suggestion > p {
+        color: #c7ced6;
+        font-size: 13px;
+      }
+      .suggestion dl {
+        display: grid;
+        gap: 9px;
+        margin: 14px 0 0;
+      }
+      .suggestion dl div {
+        display: grid;
+        gap: 2px;
+      }
+      .suggestion dt {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .suggestion dd {
+        margin: 0;
+        color: #d7dde4;
+        font-size: 12px;
+      }
+      .custom-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 12px;
+      }
+      .custom-grid article {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        padding: 18px;
+      }
+      .custom-grid h3 {
+        margin: 0;
+        font-size: 15px;
+      }
+      .custom-grid p {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .custom-mark {
+        display: grid;
+        flex: 0 0 38px;
+        aspect-ratio: 1;
+        place-content: center;
+        border-radius: 12px;
+        color: #d9efff;
+        background: #164e75;
+        font-weight: 800;
+      }
+      .evidence-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        overflow: hidden;
+      }
+      .evidence-grid div {
+        padding: 20px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .evidence-grid > div > span,
+      .evidence-grid > div > strong {
+        display: block;
+      }
+      .evidence-grid > div > span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .evidence-grid > div > strong {
+        margin-top: 4px;
+      }
+      .evidence-note {
+        margin-top: 14px;
+        padding: 20px;
+      }
+      .method-note,
+      .empty {
+        color: var(--muted);
+      }
+      .method-note {
+        max-width: 800px;
+        margin: 18px 0 0;
+        font-size: 13px;
+      }
+      footer {
+        margin-top: 64px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+      }
+      @media (max-width: 1000px) {
+        .finding-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 900px) {
+        .metrics,
+        .dimension-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .activity-layout,
+        .two-column {
+          grid-template-columns: 1fr;
+        }
+        .evidence-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 680px) {
+        .finding-list {
+          grid-template-columns: 1fr;
+        }
+        .finding-card {
+          min-height: 0;
+        }
+      }
+      @media (max-width: 620px) {
+        main {
+          width: min(100% - 24px, 1180px);
+          padding-top: 18px;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: 0;
+          padding: 25px;
+          border-radius: 22px;
+        }
+        .hero h1 {
+          font-size: 44px;
+        }
+        .hero p {
+          font-size: 15px;
+        }
+        .score-orbit {
+          width: 126px;
+        }
+        .score-orbit strong {
+          font-size: 34px;
+        }
+        .metrics {
+          grid-template-columns: 1fr;
+          margin-bottom: 42px;
+        }
+        .metric {
+          min-height: 0;
+        }
+        .section {
+          margin-top: 46px;
+        }
+        .section-heading,
+        .suggestion-heading {
+          display: block;
+        }
+        .section-heading > p,
+        .suggestion-heading > p {
+          text-align: left;
+          margin-top: 8px;
+        }
+        .dimension-grid {
+          grid-template-columns: 1fr;
+        }
+        .dimension-card {
+          min-height: 0;
+        }
+        .evidence-grid {
+          grid-template-columns: 1fr;
+        }
+        .usage-row {
+          grid-template-columns: minmax(92px, 0.7fr) 1fr 44px;
+        }
+        .finding-dialog {
+          padding: 18px;
+        }
+        .dialog-heading {
+          display: grid;
+        }
+      }
+      @media print {
+        :root {
+          color-scheme: light;
+          --bg: #fff;
+          --panel: #fff;
+          --panel-2: #f6f8fa;
+          --line: #d8dee4;
+          --text: #111;
+          --muted: #59636e;
+        }
+        body {
+          background: #fff;
+        }
+        body::before {
+          display: none;
+        }
+        .hero {
+          box-shadow: none;
+        }
+        .section {
+          break-inside: avoid;
+        }
+        .finding-list {
+          display: block;
+        }
+        .finding-card {
+          margin-bottom: 16px;
+          break-inside: avoid;
+        }
+        .finding-actions,
+        .dialog-actions,
+        .manual-copy-dialog {
+          display: none !important;
+        }
+        .finding-dialog:not([open]) {
+          display: block !important;
+          position: static;
+          width: auto;
+          max-height: none;
+          margin-top: 16px;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="copy-status" class="sr-only" role="status" aria-live="polite"></div>
+    <main id="harness-report" data-report-mode="codex-html">
+      <header class="hero" data-section="overview">
+        <div class="hero-copy">
+          <span class="eyebrow">Harness <span class="cjk-phrase">洞察</span> · Codex HTML</span>
+          <h1>refined-wechat-reader</h1>
+          <p>
+            <span class="cjk-phrase">本次</span><span class="cjk-phrase">审查</span><span class="cjk-phrase">基于</span
+            ><span class="cjk-phrase">当前</span><span class="cjk-phrase">工作</span>区未<span class="cjk-phrase"
+              >提交</span
+            >的改动（<span class="cjk-phrase">新增</span> src/utils/export.ts
+            <span class="cjk-phrase">导出</span>模块及<span class="cjk-phrase">配套</span>的<span class="cjk-phrase"
+              >复制</span
+            >链接/<span class="cjk-phrase">导出</span><span class="cjk-phrase">菜单</span> UI）、<span
+              class="cjk-phrase"
+              >仓库</span
+            ><span class="cjk-phrase">静态</span><span class="cjk-phrase">证据</span>与<span class="cjk-phrase"
+              >唯一</span
+            ><span class="cjk-phrase">一个</span><span class="cjk-phrase">符合</span
+            ><span class="cjk-phrase">条件</span>的<span class="cjk-phrase">会话</span
+            ><span class="cjk-phrase">证据</span>。<span class="cjk-phrase">项目</span
+            ><span class="cjk-phrase">具备</span>可<span class="cjk-phrase">运行</span>的构建/<span class="cjk-phrase"
+              >打包</span
+            >/<span class="cjk-phrase">发布</span>链路，但<span class="cjk-phrase">新增</span>的<span class="cjk-phrase"
+              >核心</span
+            ><span class="cjk-phrase">导出</span>模块<span class="cjk-phrase">完全</span
+            ><span class="cjk-phrase">没有</span><span class="cjk-phrase">自动</span>化<span class="cjk-phrase"
+              >验证</span
+            ><span class="cjk-phrase">覆盖</span>，CI <span class="cjk-phrase">也不</span
+            ><span class="cjk-phrase">执行</span><span class="cjk-phrase">任何</span> lint 或<span class="cjk-phrase"
+              >类型</span
+            ><span class="cjk-phrase">检查</span>；<span class="cjk-phrase">唯一</span>的<span class="cjk-phrase"
+              >发布</span
+            >
+            workflow 中<span class="cjk-phrase">存在</span>一处<span class="cjk-phrase">配置</span
+            ><span class="cjk-phrase">缺陷</span>；<span class="cjk-phrase">仓库</span
+            ><span class="cjk-phrase">缺少</span><span class="cjk-phrase">覆盖</span><span class="cjk-phrase">功能</span
+            ><span class="cjk-phrase">代码</span>改动的<span class="cjk-phrase">指令</span>路由；<span
+              class="cjk-phrase"
+              >生命</span
+            ><span class="cjk-phrase">周期</span><span class="cjk-phrase">机会</span
+            ><span class="cjk-phrase">识别</span>的<span class="cjk-phrase">证据</span
+            ><span class="cjk-phrase">边界</span><span class="cjk-phrase">不足</span>以<span class="cjk-phrase"
+              >支持</span
+            ><span class="cjk-phrase">是否</span><span class="cjk-phrase">存在</span>可复用<span class="cjk-phrase"
+              >重复</span
+            ><span class="cjk-phrase">流程</span>的<span class="cjk-phrase">结论</span>。
+          </p>
+          <div class="hero-tags">
+            <span class="pill accent">agent-work-loop-v4</span
+            ><span class="pill muted"><span class="cjk-phrase">证据</span>有界</span>
+          </div>
+        </div>
+        <div class="score-orbit">
+          <strong>5</strong><span><span class="cjk-phrase">独立</span><span class="cjk-phrase">复核</span>维度</span>
+        </div>
+      </header>
+      <div class="metrics">
+        <div class="metric">
+          <span><span class="cjk-phrase">循环</span><span class="cjk-phrase">有效性</span></span>
+          <strong>49 / 100</strong>
+          <small
+            ><span class="cjk-phrase">等待</span>后续<span class="cjk-phrase">任务</span
+            ><span class="cjk-phrase">结果</span>后<span class="cjk-phrase">更新</span></small
+          >
+        </div>
+        <div class="metric">
+          <span
+            ><span class="cjk-phrase">资产</span><span class="cjk-phrase">健康</span> /
+            <span class="cjk-phrase">修复</span><span class="cjk-phrase">进度</span></span
+          >
+          <strong>0 / 100</strong>
+          <small
+            >0 项已<span class="cjk-phrase">验证</span> · 0 项<span class="cjk-phrase">部分</span
+            ><span class="cjk-phrase">完成</span> · 7 项待<span class="cjk-phrase">处理</span></small
+          >
+        </div>
+        <div class="metric">
+          <span><span class="cjk-phrase">会话</span><span class="cjk-phrase">样本</span></span>
+          <strong>0 / 0</strong>
+        </div>
+        <div class="metric">
+          <span>待<span class="cjk-phrase">处理</span> Finding</span>
+          <strong>7</strong>
+          <small>1 High · 2 Medium</small>
+        </div>
+      </div>
+      <section class="section" data-section="fluency" aria-labelledby="section-fluency">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">01 · <span class="cjk-phrase">就绪</span>度</span>
+            <h2 id="section-fluency">五维<span class="cjk-phrase">流畅</span>度</h2>
+          </div>
+          <p>
+            <span class="cjk-phrase">分数</span>与<span class="cjk-phrase">状态</span
+            ><span class="cjk-phrase">来自</span>已<span class="cjk-phrase">复核</span> source。
+          </p>
+        </div>
+        <div class="dimension-grid">
+          <article class="dimension-card" data-dimension-id="task-understanding">
+            <div class="dimension-top">
+              <span><span class="cjk-phrase">任务</span><span class="cjk-phrase">理解</span></span
+              ><span class="pill muted">已<span class="cjk-phrase">复核</span></span>
+            </div>
+            <div class="score-line"><strong>52</strong><span>/ 100</span></div>
+            <div
+              class="track"
+              role="progressbar"
+              aria-label="任务理解 52 of 100"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="52"
+            >
+              <i style="width: 52%"></i>
+            </div>
+            <p>
+              <span class="cjk-phrase">仓库</span><span class="cjk-phrase">没有</span> AGENTS.md，<span
+                class="cjk-phrase"
+                >唯一</span
+              >的<span class="cjk-phrase">项目</span>级<span class="cjk-phrase">指令</span>文档只窄域<span
+                class="cjk-phrase"
+                >覆盖</span
+              ><span class="cjk-phrase">视觉</span>/<span class="cjk-phrase">品牌</span
+              ><span class="cjk-phrase">决策</span>，<span class="cjk-phrase">本次</span
+              ><span class="cjk-phrase">新增</span>的<span class="cjk-phrase">功能</span>模块<span class="cjk-phrase"
+                >落在</span
+              ><span class="cjk-phrase">没有</span><span class="cjk-phrase">明确</span
+              ><span class="cjk-phrase">归属</span>的 src/utils 下；<span class="cjk-phrase">同时</span
+              ><span class="cjk-phrase">本次</span>改动<span class="cjk-phrase">引入</span> pnpm workspace
+              <span class="cjk-phrase">结构</span><span class="cjk-phrase">变化</span>未<span class="cjk-phrase"
+                >同步</span
+              >文档<span class="cjk-phrase">说明</span>。
+            </p>
+          </article>
+          <article class="dimension-card" data-dimension-id="controlled-execution">
+            <div class="dimension-top">
+              <span>可控<span class="cjk-phrase">执行</span></span
+              ><span class="pill muted">已<span class="cjk-phrase">复核</span></span>
+            </div>
+            <div class="score-line"><strong>60</strong><span>/ 100</span></div>
+            <div
+              class="track"
+              role="progressbar"
+              aria-label="可控执行 60 of 100"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="60"
+            >
+              <i style="width: 60%"></i>
+            </div>
+            <p>
+              dev/build/zip/compile/lint 等<span class="cjk-phrase">脚本</span>齐备且可<span class="cjk-phrase"
+                >本地</span
+              ><span class="cjk-phrase">运行</span>，<span class="cjk-phrase">构成</span>可<span class="cjk-phrase"
+                >复现</span
+              >的<span class="cjk-phrase">操作</span><span class="cjk-phrase">入口</span>；但<span class="cjk-phrase"
+                >发布</span
+              >
+              workflow 中<span class="cjk-phrase">存在</span><span class="cjk-phrase">配置</span
+              ><span class="cjk-phrase">缺陷</span>与已弃用<span class="cjk-phrase">依赖</span>，<span
+                class="cjk-phrase"
+                >削弱</span
+              >了这条<span class="cjk-phrase">唯一</span>可<span class="cjk-phrase">观察</span
+              ><span class="cjk-phrase">操作</span><span class="cjk-phrase">路径</span>的<span class="cjk-phrase"
+                >可靠性</span
+              >。
+            </p>
+          </article>
+          <article class="dimension-card" data-dimension-id="change-validation">
+            <div class="dimension-top">
+              <span>改动<span class="cjk-phrase">验证</span></span
+              ><span class="pill muted">已<span class="cjk-phrase">复核</span></span>
+            </div>
+            <div class="score-line"><strong>45</strong><span>/ 100</span></div>
+            <div
+              class="track"
+              role="progressbar"
+              aria-label="改动验证 45 of 100"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="45"
+            >
+              <i style="width: 45%"></i>
+            </div>
+            <p>
+              <span class="cjk-phrase">本次</span><span class="cjk-phrase">核心</span
+              ><span class="cjk-phrase">变更</span>（<span class="cjk-phrase">新增</span>的<span class="cjk-phrase"
+                >导出</span
+              >模块）<span class="cjk-phrase">没有</span><span class="cjk-phrase">任何</span
+              ><span class="cjk-phrase">测试</span><span class="cjk-phrase">覆盖</span>，CI
+              <span class="cjk-phrase">也不</span><span class="cjk-phrase">运行</span> lint 或<span class="cjk-phrase"
+                >类型</span
+              ><span class="cjk-phrase">检查</span>，<span class="cjk-phrase">本地</span
+              ><span class="cjk-phrase">强制</span>点仅有 pre-commit lint 且<span class="cjk-phrase">可被</span
+              >绕过；已<span class="cjk-phrase">核实</span>的<span class="cjk-phrase">失败</span
+              ><span class="cjk-phrase">分支</span><span class="cjk-phrase">采用</span
+              ><span class="cjk-phrase">静默</span><span class="cjk-phrase">丢弃</span>且<span class="cjk-phrase"
+                >日志</span
+              ><span class="cjk-phrase">缺乏</span>可<span class="cjk-phrase">关联</span>的<span class="cjk-phrase"
+                >业务</span
+              ><span class="cjk-phrase">标识</span>。
+            </p>
+          </article>
+          <article class="dimension-card" data-dimension-id="reliable-delivery">
+            <div class="dimension-top">
+              <span><span class="cjk-phrase">可靠</span><span class="cjk-phrase">交付</span></span
+              ><span class="pill muted">已<span class="cjk-phrase">复核</span></span>
+            </div>
+            <div class="score-line"><strong>48</strong><span>/ 100</span></div>
+            <div
+              class="track"
+              role="progressbar"
+              aria-label="可靠交付 48 of 100"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="48"
+            >
+              <i style="width: 48%"></i>
+            </div>
+            <p>
+              <span class="cjk-phrase">发布</span>链路<span class="cjk-phrase">本身</span
+              ><span class="cjk-phrase">可以</span><span class="cjk-phrase">打包</span>并<span class="cjk-phrase"
+                >创建</span
+              >
+              Release，但 Release <span class="cjk-phrase">说明</span>中<span class="cjk-phrase">引用</span>的<span
+                class="cjk-phrase"
+                >版本</span
+              >号<span class="cjk-phrase">变量</span><span class="cjk-phrase">从未</span>被赋值，会<span
+                class="cjk-phrase"
+                >渲染</span
+              >为空<span class="cjk-phrase">字符</span>串；该 workflow 还<span class="cjk-phrase">依赖</span
+              >两个已被<span class="cjk-phrase">官方</span><span class="cjk-phrase">归档</span>弃用的 Action，<span
+                class="cjk-phrase"
+                >长期</span
+              >可<span class="cjk-phrase">维护</span>性<span class="cjk-phrase">存疑</span>。
+            </p>
+          </article>
+          <article class="dimension-card" data-dimension-id="learning-capture">
+            <div class="dimension-top">
+              <span><span class="cjk-phrase">经验</span><span class="cjk-phrase">沉淀</span></span
+              ><span class="pill muted">已<span class="cjk-phrase">复核</span></span>
+            </div>
+            <div class="score-line"><strong>40</strong><span>/ 100</span></div>
+            <div
+              class="track"
+              role="progressbar"
+              aria-label="经验沉淀 40 of 100"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="40"
+            >
+              <i style="width: 40%"></i>
+            </div>
+            <p>
+              <span class="cjk-phrase">本次</span><span class="cjk-phrase">评审</span
+              ><span class="cjk-phrase">窗口</span>内仅有 1 个<span class="cjk-phrase">符合</span
+              ><span class="cjk-phrase">条件</span>的<span class="cjk-phrase">会话</span>，且<span class="cjk-phrase"
+                >缺少</span
+              ><span class="cjk-phrase">标准</span>聚类<span class="cjk-phrase">所需</span>的字段，10/12 个<span
+                class="cjk-phrase"
+                >任务</span
+              ><span class="cjk-phrase">片段</span>因<span class="cjk-phrase">无法</span
+              ><span class="cjk-phrase">识别</span><span class="cjk-phrase">用户</span
+              ><span class="cjk-phrase">请求</span>而被<span class="cjk-phrase">排除</span>；<span class="cjk-phrase"
+                >现有</span
+              ><span class="cjk-phrase">证据</span><span class="cjk-phrase">既不</span
+              ><span class="cjk-phrase">足以</span><span class="cjk-phrase">支持</span
+              ><span class="cjk-phrase">任何</span><span class="cjk-phrase">重复</span
+              ><span class="cjk-phrase">工作</span>流/<span class="cjk-phrase">知识</span
+              ><span class="cjk-phrase">需求</span>的<span class="cjk-phrase">结论</span>，<span class="cjk-phrase"
+                >也不</span
+              ><span class="cjk-phrase">构成</span><span class="cjk-phrase">一次</span
+              ><span class="cjk-phrase">明确</span>、<span class="cjk-phrase">充分</span>的无<span class="cjk-phrase"
+                >候选</span
+              ><span class="cjk-phrase">结论</span>，<span class="cjk-phrase">因此</span
+              ><span class="cjk-phrase">保留</span>为<span class="cjk-phrase">证据</span
+              ><span class="cjk-phrase">缺口</span>。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" data-section="findings" aria-labelledby="section-findings">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">03 · <span class="cjk-phrase">行动</span></span>
+            <h2 id="section-findings">Finding 与<span class="cjk-phrase">建议</span></h2>
+          </div>
+          <p>7 条 finding · 0 条<span class="cjk-phrase">建议</span></p>
+        </div>
+        <div class="finding-list">
+          <article class="finding-card" data-finding-id="change-validation-no-check-for-core-export-module">
+            <div class="finding-card-main">
+              <div class="finding-meta">
+                <span class="pill danger">High</span>
+                <span class="pill neutral">改动<span class="cjk-phrase">验证</span></span>
+              </div>
+              <h3>
+                <span class="cjk-phrase">新增</span>的<span class="cjk-phrase">核心</span
+                ><span class="cjk-phrase">导出</span>模块<span class="cjk-phrase">没有</span
+                ><span class="cjk-phrase">任何</span><span class="cjk-phrase">自动</span>化<span class="cjk-phrase"
+                  >验证</span
+                ><span class="cjk-phrase">覆盖</span>
+              </h3>
+              <p class="finding-preview">
+                已<span class="cjk-phrase">核实</span> src/utils/export.ts（360 行，<span class="cjk-phrase">实现</span
+                >剪贴板<span class="cjk-phrase">复制</span>、Markdown/ZIP/PDF/HTML 四种<span class="cjk-phrase"
+                  >导出</span
+                >，<span class="cjk-phrase">包含</span> fetch <span class="cjk-phrase">下载</span
+                ><span class="cjk-phrase">图片</span>、Blob <span class="cjk-phrase">生成</span>、PDF 分片<span
+                  class="cjk-phrase"
+                  >渲染</span
+                >等<span class="cjk-phrase">运行</span>时<span class="cjk-phrase">行为</span>）。已<span
+                  class="cjk-phrase"
+                  >核实</span
+                >
+                package.json <span class="cjk-phrase">不含</span><span class="cjk-phrase">任何</span
+                ><span class="cjk-phrase">测试</span><span class="cjk-phrase">框架</span>或<span class="cjk-phrase"
+                  >测试</span
+                ><span class="cjk-phrase">脚本</span>；已<span class="cjk-phrase">核实</span>
+                .github/workflows/release-workflow.yml <span class="cjk-phrase">只在</span> tag push 时<span
+                  class="cjk-phrase"
+                  >运行</span
+                ><span class="cjk-phrase">打包</span>与<span class="cjk-phrase">发布</span
+                ><span class="cjk-phrase">步骤</span>，不<span class="cjk-phrase">包含</span> lint、<span
+                  class="cjk-phrase"
+                  >类型</span
+                ><span class="cjk-phrase">检查</span>或<span class="cjk-phrase">测试</span
+                ><span class="cjk-phrase">步骤</span>；已<span class="cjk-phrase">核实</span> simple-git-hooks 的
+                pre-commit <span class="cjk-phrase">钩子</span>只调用 lint-staged
+                <span class="cjk-phrase">执行</span> eslint，不<span class="cjk-phrase">执行</span> vue-tsc
+                <span class="cjk-phrase">类型</span><span class="cjk-phrase">检查</span>（<span class="cjk-phrase"
+                  >脚本</span
+                >名 compile）。这条链路<span class="cjk-phrase">目前</span><span class="cjk-phrase">只能</span>靠<span
+                  class="cjk-phrase"
+                  >人工</span
+                >在<span class="cjk-phrase">真实</span><span class="cjk-phrase">公众</span>号页面<span
+                  class="cjk-phrase"
+                  >测试</span
+                ><span class="cjk-phrase">才能</span><span class="cjk-phrase">发现</span
+                ><span class="cjk-phrase">回归</span>。
+              </p>
+            </div>
+            <div class="finding-actions">
+              <button
+                type="button"
+                class="action-button secondary"
+                data-copy-finding="change-validation-no-check-for-core-export-module"
+                aria-label="复制 AI 修复: 新增的核心导出模块没有任何自动化验证覆盖"
+              >
+                <span class="cjk-phrase">复制</span> AI <span class="cjk-phrase">修复</span>
+              </button>
+              <button
+                type="button"
+                class="action-button ghost"
+                data-view-finding-dialog="finding-dialog-1"
+                aria-label="查看详情: 新增的核心导出模块没有任何自动化验证覆盖"
+              >
+                <span class="cjk-phrase">查看</span><span class="cjk-phrase">详情</span>
+              </button>
+            </div>
+            <dialog
+              class="finding-dialog"
+              id="finding-dialog-1"
+              data-finding-dialog-id="change-validation-no-check-for-core-export-module"
+              aria-labelledby="finding-dialog-1-title"
+            >
+              <div class="dialog-heading">
+                <div>
+                  <span class="label">Finding <span class="cjk-phrase">详情</span></span>
+                  <h3 id="finding-dialog-1-title">
+                    <span class="cjk-phrase">新增</span>的<span class="cjk-phrase">核心</span
+                    ><span class="cjk-phrase">导出</span>模块<span class="cjk-phrase">没有</span
+                    ><span class="cjk-phrase">任何</span><span class="cjk-phrase">自动</span>化<span class="cjk-phrase"
+                      >验证</span
+                    ><span class="cjk-phrase">覆盖</span>
+                  </h3>
+                </div>
+                <span class="pill danger">High</span>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">原因</span></span>
+                <p>
+                  已<span class="cjk-phrase">核实</span> src/utils/export.ts（360 行，<span class="cjk-phrase"
+                    >实现</span
+                  >剪贴板<span class="cjk-phrase">复制</span>、Markdown/ZIP/PDF/HTML 四种<span class="cjk-phrase"
+                    >导出</span
+                  >，<span class="cjk-phrase">包含</span> fetch <span class="cjk-phrase">下载</span
+                  ><span class="cjk-phrase">图片</span>、Blob <span class="cjk-phrase">生成</span>、PDF 分片<span
+                    class="cjk-phrase"
+                    >渲染</span
+                  >等<span class="cjk-phrase">运行</span>时<span class="cjk-phrase">行为</span>）。已<span
+                    class="cjk-phrase"
+                    >核实</span
+                  >
+                  package.json <span class="cjk-phrase">不含</span><span class="cjk-phrase">任何</span
+                  ><span class="cjk-phrase">测试</span><span class="cjk-phrase">框架</span>或<span class="cjk-phrase"
+                    >测试</span
+                  ><span class="cjk-phrase">脚本</span>；已<span class="cjk-phrase">核实</span>
+                  .github/workflows/release-workflow.yml <span class="cjk-phrase">只在</span> tag push 时<span
+                    class="cjk-phrase"
+                    >运行</span
+                  ><span class="cjk-phrase">打包</span>与<span class="cjk-phrase">发布</span
+                  ><span class="cjk-phrase">步骤</span>，不<span class="cjk-phrase">包含</span> lint、<span
+                    class="cjk-phrase"
+                    >类型</span
+                  ><span class="cjk-phrase">检查</span>或<span class="cjk-phrase">测试</span
+                  ><span class="cjk-phrase">步骤</span>；已<span class="cjk-phrase">核实</span> simple-git-hooks 的
+                  pre-commit <span class="cjk-phrase">钩子</span>只调用 lint-staged
+                  <span class="cjk-phrase">执行</span> eslint，不<span class="cjk-phrase">执行</span> vue-tsc
+                  <span class="cjk-phrase">类型</span><span class="cjk-phrase">检查</span>（<span class="cjk-phrase"
+                    >脚本</span
+                  >名 compile）。这条链路<span class="cjk-phrase">目前</span><span class="cjk-phrase">只能</span>靠<span
+                    class="cjk-phrase"
+                    >人工</span
+                  >在<span class="cjk-phrase">真实</span><span class="cjk-phrase">公众</span>号页面<span
+                    class="cjk-phrase"
+                    >测试</span
+                  ><span class="cjk-phrase">才能</span><span class="cjk-phrase">发现</span
+                  ><span class="cjk-phrase">回归</span>。
+                </p>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">预期</span><span class="cjk-phrase">结果</span></span>
+                <ol>
+                  <li>
+                    为 export.ts 的<span class="cjk-phrase">核心</span
+                    ><span class="cjk-phrase">分支</span>（Markdown/HTML <span class="cjk-phrase">生成</span>、ZIP
+                    <span class="cjk-phrase">打包</span>、PDF 分片<span class="cjk-phrase">渲染</span>、<span
+                      class="cjk-phrase"
+                      >失败</span
+                    ><span class="cjk-phrase">路径</span>）<span class="cjk-phrase">建立</span>可<span
+                      class="cjk-phrase"
+                      >本地</span
+                    ><span class="cjk-phrase">运行</span>的<span class="cjk-phrase">自动</span>化<span
+                      class="cjk-phrase"
+                      >测试</span
+                    >或<span class="cjk-phrase">至少</span><span class="cjk-phrase">一个</span>可<span
+                      class="cjk-phrase"
+                      >复现</span
+                    >的<span class="cjk-phrase">验证</span><span class="cjk-phrase">脚本</span>
+                  </li>
+                  <li>
+                    在 CI workflow 中<span class="cjk-phrase">新增</span><span class="cjk-phrase">一个</span>不<span
+                      class="cjk-phrase"
+                      >依赖</span
+                    >
+                    tag 的<span class="cjk-phrase">触发</span><span class="cjk-phrase">路径</span>（如
+                    push/pull_request），<span class="cjk-phrase">执行</span> lint 与 compile（vue-tsc）
+                  </li>
+                </ol>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">验收</span><span class="cjk-phrase">检查</span></span>
+                <ul>
+                  <li>
+                    <span class="cjk-phrase">运行</span><span class="cjk-phrase">新增</span>的<span class="cjk-phrase"
+                      >测试</span
+                    >套件并<span class="cjk-phrase">确认</span><span class="cjk-phrase">通过</span>
+                  </li>
+                  <li>
+                    <span class="cjk-phrase">运行</span> pnpm lint 与 pnpm compile
+                    <span class="cjk-phrase">确认</span>新 CI job <span class="cjk-phrase">可在</span
+                    ><span class="cjk-phrase">本地</span>等价<span class="cjk-phrase">复现</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="dialog-actions">
+                <button
+                  type="button"
+                  class="action-button secondary"
+                  data-copy-finding="change-validation-no-check-for-core-export-module"
+                  aria-label="复制 AI 修复: 新增的核心导出模块没有任何自动化验证覆盖"
+                >
+                  <span class="cjk-phrase">复制</span> AI <span class="cjk-phrase">修复</span>
+                </button>
+                <button type="button" class="action-button ghost" data-close-finding-dialog="finding-dialog-1">
+                  <span class="cjk-phrase">关闭</span>
+                </button>
+              </div>
+            </dialog>
+          </article>
+          <article class="finding-card" data-finding-id="export-failure-silent-swallow-weak-logging">
+            <div class="finding-card-main">
+              <div class="finding-meta">
+                <span class="pill warning">Medium</span>
+                <span class="pill neutral">改动<span class="cjk-phrase">验证</span></span>
+              </div>
+              <h3>
+                <span class="cjk-phrase">导出</span><span class="cjk-phrase">功能</span>的<span class="cjk-phrase"
+                  >失败</span
+                ><span class="cjk-phrase">分支</span>被<span class="cjk-phrase">静默</span
+                ><span class="cjk-phrase">吞掉</span>，<span class="cjk-phrase">日志</span
+                ><span class="cjk-phrase">缺乏</span>可<span class="cjk-phrase">关联</span>的<span class="cjk-phrase"
+                  >业务</span
+                ><span class="cjk-phrase">标识</span>
+              </h3>
+              <p class="finding-preview">
+                已<span class="cjk-phrase">核实</span> src/utils/export.ts 第 144-152 行：<span class="cjk-phrase"
+                  >图片</span
+                ><span class="cjk-phrase">下载</span><span class="cjk-phrase">失败</span>时仅 console.error(`<span
+                  class="cjk-phrase"
+                  >下载</span
+                ><span class="cjk-phrase">图片</span><span class="cjk-phrase">失败</span>: ${src}`, err)，不<span
+                  class="cjk-phrase"
+                  >计数</span
+                >、不汇总、不<span class="cjk-phrase">中断</span>主<span class="cjk-phrase">流程</span>；第 279-286
+                行：内联<span class="cjk-phrase">样式</span>表 fetch <span class="cjk-phrase">失败</span>时 .catch(()
+                =&gt; { /* <span class="cjk-phrase">忽略</span>加载<span class="cjk-phrase">失败</span>的<span
+                  class="cjk-phrase"
+                  >样式</span
+                >
+                */ }) <span class="cjk-phrase">完全</span><span class="cjk-phrase">静默</span>，无<span
+                  class="cjk-phrase"
+                  >任何</span
+                ><span class="cjk-phrase">日志</span>。<span class="cjk-phrase">成功</span
+                ><span class="cjk-phrase">日志</span>（如 console.log(&#39;Markdown ZIP 已<span class="cjk-phrase"
+                  >导出</span
+                >&#39;)）<span class="cjk-phrase">也不</span>带<span class="cjk-phrase">文章</span
+                ><span class="cjk-phrase">标题</span>或 URL 等<span class="cjk-phrase">业务</span
+                ><span class="cjk-phrase">标识</span>。当<span class="cjk-phrase">用户</span
+                ><span class="cjk-phrase">报告</span><span class="cjk-phrase">某次</span
+                ><span class="cjk-phrase">导出</span>的 ZIP 缺图或 HTML <span class="cjk-phrase">样式</span
+                ><span class="cjk-phrase">缺失</span>时，<span class="cjk-phrase">现有</span
+                ><span class="cjk-phrase">日志</span><span class="cjk-phrase">无法</span
+                ><span class="cjk-phrase">定位</span>是哪次<span class="cjk-phrase">导出</span>、<span
+                  class="cjk-phrase"
+                  >哪个</span
+                >链接、缺了几张图。
+              </p>
+            </div>
+            <div class="finding-actions">
+              <button
+                type="button"
+                class="action-button secondary"
+                data-copy-finding="export-failure-silent-swallow-weak-logging"
+                aria-label="复制 AI 修复: 导出功能的失败分支被静默吞掉，日志缺乏可关联的业务标识"
+              >
+                <span class="cjk-phrase">复制</span> AI <span class="cjk-phrase">修复</span>
+              </button>
+              <button
+                type="button"
+                class="action-button ghost"
+                data-view-finding-dialog="finding-dialog-2"
+                aria-label="查看详情: 导出功能的失败分支被静默吞掉，日志缺乏可关联的业务标识"
+              >
+                <span class="cjk-phrase">查看</span><span class="cjk-phrase">详情</span>
+              </button>
+            </div>
+            <dialog
+              class="finding-dialog"
+              id="finding-dialog-2"
+              data-finding-dialog-id="export-failure-silent-swallow-weak-logging"
+              aria-labelledby="finding-dialog-2-title"
+            >
+              <div class="dialog-heading">
+                <div>
+                  <span class="label">Finding <span class="cjk-phrase">详情</span></span>
+                  <h3 id="finding-dialog-2-title">
+                    <span class="cjk-phrase">导出</span><span class="cjk-phrase">功能</span>的<span class="cjk-phrase"
+                      >失败</span
+                    ><span class="cjk-phrase">分支</span>被<span class="cjk-phrase">静默</span
+                    ><span class="cjk-phrase">吞掉</span>，<span class="cjk-phrase">日志</span
+                    ><span class="cjk-phrase">缺乏</span>可<span class="cjk-phrase">关联</span>的<span
+                      class="cjk-phrase"
+                      >业务</span
+                    ><span class="cjk-phrase">标识</span>
+                  </h3>
+                </div>
+                <span class="pill warning">Medium</span>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">原因</span></span>
+                <p>
+                  已<span class="cjk-phrase">核实</span> src/utils/export.ts 第 144-152 行：<span class="cjk-phrase"
+                    >图片</span
+                  ><span class="cjk-phrase">下载</span><span class="cjk-phrase">失败</span>时仅 console.error(`<span
+                    class="cjk-phrase"
+                    >下载</span
+                  ><span class="cjk-phrase">图片</span><span class="cjk-phrase">失败</span>: ${src}`, err)，不<span
+                    class="cjk-phrase"
+                    >计数</span
+                  >、不汇总、不<span class="cjk-phrase">中断</span>主<span class="cjk-phrase">流程</span>；第 279-286
+                  行：内联<span class="cjk-phrase">样式</span>表 fetch <span class="cjk-phrase">失败</span>时 .catch(()
+                  =&gt; { /* <span class="cjk-phrase">忽略</span>加载<span class="cjk-phrase">失败</span>的<span
+                    class="cjk-phrase"
+                    >样式</span
+                  >
+                  */ }) <span class="cjk-phrase">完全</span><span class="cjk-phrase">静默</span>，无<span
+                    class="cjk-phrase"
+                    >任何</span
+                  ><span class="cjk-phrase">日志</span>。<span class="cjk-phrase">成功</span
+                  ><span class="cjk-phrase">日志</span>（如 console.log(&#39;Markdown ZIP 已<span class="cjk-phrase"
+                    >导出</span
+                  >&#39;)）<span class="cjk-phrase">也不</span>带<span class="cjk-phrase">文章</span
+                  ><span class="cjk-phrase">标题</span>或 URL 等<span class="cjk-phrase">业务</span
+                  ><span class="cjk-phrase">标识</span>。当<span class="cjk-phrase">用户</span
+                  ><span class="cjk-phrase">报告</span><span class="cjk-phrase">某次</span
+                  ><span class="cjk-phrase">导出</span>的 ZIP 缺图或 HTML <span class="cjk-phrase">样式</span
+                  ><span class="cjk-phrase">缺失</span>时，<span class="cjk-phrase">现有</span
+                  ><span class="cjk-phrase">日志</span><span class="cjk-phrase">无法</span
+                  ><span class="cjk-phrase">定位</span>是哪次<span class="cjk-phrase">导出</span>、<span
+                    class="cjk-phrase"
+                    >哪个</span
+                  >链接、缺了几张图。
+                </p>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">预期</span><span class="cjk-phrase">结果</span></span>
+                <ol>
+                  <li>
+                    <span class="cjk-phrase">图片</span><span class="cjk-phrase">下载</span>与<span class="cjk-phrase"
+                      >样式</span
+                    >表拉取<span class="cjk-phrase">失败</span>时<span class="cjk-phrase">记录</span
+                    ><span class="cjk-phrase">包含</span><span class="cjk-phrase">文章</span
+                    ><span class="cjk-phrase">标题</span>/URL 的<span class="cjk-phrase">结构</span>化<span
+                      class="cjk-phrase"
+                      >日志</span
+                    >，并在<span class="cjk-phrase">导出</span><span class="cjk-phrase">完成后</span
+                    ><span class="cjk-phrase">告知</span><span class="cjk-phrase">用户</span
+                    ><span class="cjk-phrase">实际</span><span class="cjk-phrase">缺失</span>的<span class="cjk-phrase"
+                      >资源</span
+                    ><span class="cjk-phrase">数量</span>
+                  </li>
+                  <li>
+                    为<span class="cjk-phrase">一次</span><span class="cjk-phrase">导出</span
+                    ><span class="cjk-phrase">操作</span><span class="cjk-phrase">生成</span
+                    ><span class="cjk-phrase">一个</span>可<span class="cjk-phrase">关联</span>的<span
+                      class="cjk-phrase"
+                      >标识</span
+                    >，<span class="cjk-phrase">串联</span>该次<span class="cjk-phrase">导出</span
+                    ><span class="cjk-phrase">内的</span><span class="cjk-phrase">所有</span
+                    ><span class="cjk-phrase">失败</span><span class="cjk-phrase">日志</span>
+                  </li>
+                </ol>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">验收</span><span class="cjk-phrase">检查</span></span>
+                <ul>
+                  <li>
+                    手动在<span class="cjk-phrase">一篇</span><span class="cjk-phrase">包含</span>外链<span
+                      class="cjk-phrase"
+                      >图片</span
+                    >和内联<span class="cjk-phrase">样式</span>的<span class="cjk-phrase">公众</span>号<span
+                      class="cjk-phrase"
+                      >文章</span
+                    >上<span class="cjk-phrase">触发</span><span class="cjk-phrase">导出</span> ZIP/HTML，<span
+                      class="cjk-phrase"
+                      >人为</span
+                    >让<span class="cjk-phrase">一张</span><span class="cjk-phrase">图片</span> URL
+                    <span class="cjk-phrase">失效</span>，<span class="cjk-phrase">确认</span
+                    ><span class="cjk-phrase">日志</span><span class="cjk-phrase">包含</span
+                    ><span class="cjk-phrase">文章</span><span class="cjk-phrase">标题</span>与<span class="cjk-phrase"
+                      >失败</span
+                    >链接，且 Toast <span class="cjk-phrase">提示</span>了<span class="cjk-phrase">缺失</span
+                    ><span class="cjk-phrase">数量</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="dialog-actions">
+                <button
+                  type="button"
+                  class="action-button secondary"
+                  data-copy-finding="export-failure-silent-swallow-weak-logging"
+                  aria-label="复制 AI 修复: 导出功能的失败分支被静默吞掉，日志缺乏可关联的业务标识"
+                >
+                  <span class="cjk-phrase">复制</span> AI <span class="cjk-phrase">修复</span>
+                </button>
+                <button type="button" class="action-button ghost" data-close-finding-dialog="finding-dialog-2">
+                  <span class="cjk-phrase">关闭</span>
+                </button>
+              </div>
+            </dialog>
+          </article>
+          <article class="finding-card" data-finding-id="release-workflow-version-var-unset">
+            <div class="finding-card-main">
+              <div class="finding-meta">
+                <span class="pill warning">Medium</span>
+                <span class="pill neutral"
+                  ><span class="cjk-phrase">可靠</span><span class="cjk-phrase">交付</span></span
+                >
+              </div>
+              <h3>
+                <span class="cjk-phrase">发布</span> workflow <span class="cjk-phrase">中的</span> Release
+                <span class="cjk-phrase">说明</span><span class="cjk-phrase">引用</span>了<span class="cjk-phrase"
+                  >从未</span
+                >被赋值的<span class="cjk-phrase">版本</span>号<span class="cjk-phrase">变量</span>
+              </h3>
+              <p class="finding-preview">
+                已<span class="cjk-phrase">核实</span> .github/workflows/release-workflow.yml 第 48-49 行：body 中写入
+                &quot;This is the release for version ${{ env.VERSION }}.&quot;，但<span class="cjk-phrase">整个</span
+                ><span class="cjk-phrase">文件</span><span class="cjk-phrase">没有</span
+                ><span class="cjk-phrase">任何</span><span class="cjk-phrase">步骤</span
+                ><span class="cjk-phrase">定义</span>或写入<span class="cjk-phrase">名为</span> VERSION 的 env
+                <span class="cjk-phrase">变量</span>；第 52-54 行的 get-npm-version <span class="cjk-phrase">步骤</span
+                ><span class="cjk-phrase">只把</span><span class="cjk-phrase">版本</span>号<span class="cjk-phrase"
+                  >放进</span
+                >
+                steps.package-version.outputs.current-version，<span class="cjk-phrase">用于</span>后续两个上传<span
+                  class="cjk-phrase"
+                  >步骤</span
+                >的<span class="cjk-phrase">文件</span>名，<span class="cjk-phrase">从未</span
+                ><span class="cjk-phrase">回填</span>到 env.VERSION，且该<span class="cjk-phrase">步骤</span>在 Create
+                Release <span class="cjk-phrase">步骤</span><span class="cjk-phrase">之后</span>才<span
+                  class="cjk-phrase"
+                  >执行</span
+                >，<span class="cjk-phrase">顺序</span>上也<span class="cjk-phrase">无法</span
+                ><span class="cjk-phrase">生效</span>。按 GitHub Actions 语义，env.VERSION 在 Create Release
+                <span class="cjk-phrase">步骤</span><span class="cjk-phrase">执行</span>时会<span class="cjk-phrase"
+                  >解析</span
+                >为空<span class="cjk-phrase">字符</span>串，<span class="cjk-phrase">导致</span
+                ><span class="cjk-phrase">每次</span><span class="cjk-phrase">发布</span>的 Release
+                <span class="cjk-phrase">说明</span>都<span class="cjk-phrase">写成</span> &quot;This is the release for
+                version .&quot;。
+              </p>
+            </div>
+            <div class="finding-actions">
+              <button
+                type="button"
+                class="action-button secondary"
+                data-copy-finding="release-workflow-version-var-unset"
+                aria-label="复制 AI 修复: 发布 workflow 中的 Release 说明引用了从未被赋值的版本号变量"
+              >
+                <span class="cjk-phrase">复制</span> AI <span class="cjk-phrase">修复</span>
+              </button>
+              <button
+                type="button"
+                class="action-button ghost"
+                data-view-finding-dialog="finding-dialog-3"
+                aria-label="查看详情: 发布 workflow 中的 Release 说明引用了从未被赋值的版本号变量"
+              >
+                <span class="cjk-phrase">查看</span><span class="cjk-phrase">详情</span>
+              </button>
+            </div>
+            <dialog
+              class="finding-dialog"
+              id="finding-dialog-3"
+              data-finding-dialog-id="release-workflow-version-var-unset"
+              aria-labelledby="finding-dialog-3-title"
+            >
+              <div class="dialog-heading">
+                <div>
+                  <span class="label">Finding <span class="cjk-phrase">详情</span></span>
+                  <h3 id="finding-dialog-3-title">
+                    <span class="cjk-phrase">发布</span> workflow <span class="cjk-phrase">中的</span> Release
+                    <span class="cjk-phrase">说明</span><span class="cjk-phrase">引用</span>了<span class="cjk-phrase"
+                      >从未</span
+                    >被赋值的<span class="cjk-phrase">版本</span>号<span class="cjk-phrase">变量</span>
+                  </h3>
+                </div>
+                <span class="pill warning">Medium</span>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">原因</span></span>
+                <p>
+                  已<span class="cjk-phrase">核实</span> .github/workflows/release-workflow.yml 第 48-49 行：body 中写入
+                  &quot;This is the release for version ${{ env.VERSION }}.&quot;，但<span class="cjk-phrase">整个</span
+                  ><span class="cjk-phrase">文件</span><span class="cjk-phrase">没有</span
+                  ><span class="cjk-phrase">任何</span><span class="cjk-phrase">步骤</span
+                  ><span class="cjk-phrase">定义</span>或写入<span class="cjk-phrase">名为</span> VERSION 的 env
+                  <span class="cjk-phrase">变量</span>；第 52-54 行的 get-npm-version
+                  <span class="cjk-phrase">步骤</span><span class="cjk-phrase">只把</span
+                  ><span class="cjk-phrase">版本</span>号<span class="cjk-phrase">放进</span>
+                  steps.package-version.outputs.current-version，<span class="cjk-phrase">用于</span>后续两个上传<span
+                    class="cjk-phrase"
+                    >步骤</span
+                  >的<span class="cjk-phrase">文件</span>名，<span class="cjk-phrase">从未</span
+                  ><span class="cjk-phrase">回填</span>到 env.VERSION，且该<span class="cjk-phrase">步骤</span>在 Create
+                  Release <span class="cjk-phrase">步骤</span><span class="cjk-phrase">之后</span>才<span
+                    class="cjk-phrase"
+                    >执行</span
+                  >，<span class="cjk-phrase">顺序</span>上也<span class="cjk-phrase">无法</span
+                  ><span class="cjk-phrase">生效</span>。按 GitHub Actions 语义，env.VERSION 在 Create Release
+                  <span class="cjk-phrase">步骤</span><span class="cjk-phrase">执行</span>时会<span class="cjk-phrase"
+                    >解析</span
+                  >为空<span class="cjk-phrase">字符</span>串，<span class="cjk-phrase">导致</span
+                  ><span class="cjk-phrase">每次</span><span class="cjk-phrase">发布</span>的 Release
+                  <span class="cjk-phrase">说明</span>都<span class="cjk-phrase">写成</span> &quot;This is the release
+                  for version .&quot;。
+                </p>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">预期</span><span class="cjk-phrase">结果</span></span>
+                <ol>
+                  <li>
+                    Release <span class="cjk-phrase">说明</span><span class="cjk-phrase">中的</span
+                    ><span class="cjk-phrase">版本</span>号<span class="cjk-phrase">正确</span
+                    ><span class="cjk-phrase">显示</span>为<span class="cjk-phrase">实际</span
+                    ><span class="cjk-phrase">发布</span>的<span class="cjk-phrase">版本</span>号，<span
+                      class="cjk-phrase"
+                      >而不是</span
+                    >空<span class="cjk-phrase">字符</span>串
+                  </li>
+                </ol>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">验收</span><span class="cjk-phrase">检查</span></span>
+                <ul>
+                  <li>
+                    在<span class="cjk-phrase">本地</span>用 act 或<span class="cjk-phrase">人工</span
+                    ><span class="cjk-phrase">检查</span><span class="cjk-phrase">修改</span>后的 YAML 语义，<span
+                      class="cjk-phrase"
+                      >确认</span
+                    >
+                    Create Release <span class="cjk-phrase">步骤</span><span class="cjk-phrase">执行</span>时能<span
+                      class="cjk-phrase"
+                      >拿到</span
+                    ><span class="cjk-phrase">正确</span>的<span class="cjk-phrase">版本</span>号<span
+                      class="cjk-phrase"
+                      >字符</span
+                    >串
+                  </li>
+                  <li>
+                    <span class="cjk-phrase">确认</span>两个上传<span class="cjk-phrase">步骤</span
+                    ><span class="cjk-phrase">引用</span>的 steps.package-version.outputs.current-version
+                    <span class="cjk-phrase">依旧</span><span class="cjk-phrase">可用</span>（<span class="cjk-phrase"
+                      >不受</span
+                    ><span class="cjk-phrase">步骤</span><span class="cjk-phrase">重排</span
+                    ><span class="cjk-phrase">影响</span>）
+                  </li>
+                </ul>
+              </div>
+              <div class="dialog-actions">
+                <button
+                  type="button"
+                  class="action-button secondary"
+                  data-copy-finding="release-workflow-version-var-unset"
+                  aria-label="复制 AI 修复: 发布 workflow 中的 Release 说明引用了从未被赋值的版本号变量"
+                >
+                  <span class="cjk-phrase">复制</span> AI <span class="cjk-phrase">修复</span>
+                </button>
+                <button type="button" class="action-button ghost" data-close-finding-dialog="finding-dialog-3">
+                  <span class="cjk-phrase">关闭</span>
+                </button>
+              </div>
+            </dialog>
+          </article>
+          <article class="finding-card" data-finding-id="release-workflow-deprecated-actions">
+            <div class="finding-card-main">
+              <div class="finding-meta">
+                <span class="pill neutral">Low</span>
+                <span class="pill neutral"
+                  ><span class="cjk-phrase">可靠</span><span class="cjk-phrase">交付</span></span
+                >
+              </div>
+              <h3>
+                <span class="cjk-phrase">发布</span> workflow <span class="cjk-phrase">依赖</span>两个已被<span
+                  class="cjk-phrase"
+                  >官方</span
+                ><span class="cjk-phrase">归档</span>弃用的 Action
+              </h3>
+              <p class="finding-preview">
+                已<span class="cjk-phrase">核实</span> .github/workflows/release-workflow.yml 第 40 行与第 58/69 行<span
+                  class="cjk-phrase"
+                  >分别</span
+                ><span class="cjk-phrase">使用</span> actions/create-release@v1 与
+                actions/upload-release-asset@v1。这两个 Action 的<span class="cjk-phrase">官方</span
+                ><span class="cjk-phrase">仓库</span>已被 GitHub <span class="cjk-phrase">标记</span>为 archived（自
+                2021 年起<span class="cjk-phrase">不再</span><span class="cjk-phrase">维护</span>、<span
+                  class="cjk-phrase"
+                  >不再</span
+                ><span class="cjk-phrase">接受</span><span class="cjk-phrase">修复</span>），是本<span
+                  class="cjk-phrase"
+                  >项目</span
+                ><span class="cjk-phrase">唯一</span><span class="cjk-phrase">发布</span>链<span class="cjk-phrase"
+                  >路上</span
+                >的<span class="cjk-phrase">长期</span>可<span class="cjk-phrase">维护</span>性<span class="cjk-phrase"
+                  >风险</span
+                >；<span class="cjk-phrase">本次</span>未<span class="cjk-phrase">观察</span>到<span class="cjk-phrase"
+                  >它们</span
+                ><span class="cjk-phrase">已经</span><span class="cjk-phrase">导致</span>过<span class="cjk-phrase"
+                  >实际</span
+                ><span class="cjk-phrase">发布</span><span class="cjk-phrase">失败</span>，仅为已<span
+                  class="cjk-phrase"
+                  >确认</span
+                >的<span class="cjk-phrase">维护</span><span class="cjk-phrase">状态</span
+                ><span class="cjk-phrase">事实</span>。
+              </p>
+            </div>
+            <div class="finding-actions">
+              <button
+                type="button"
+                class="action-button secondary"
+                data-copy-finding="release-workflow-deprecated-actions"
+                aria-label="复制 AI 修复: 发布 workflow 依赖两个已被官方归档弃用的 Action"
+              >
+                <span class="cjk-phrase">复制</span> AI <span class="cjk-phrase">修复</span>
+              </button>
+              <button
+                type="button"
+                class="action-button ghost"
+                data-view-finding-dialog="finding-dialog-4"
+                aria-label="查看详情: 发布 workflow 依赖两个已被官方归档弃用的 Action"
+              >
+                <span class="cjk-phrase">查看</span><span class="cjk-phrase">详情</span>
+              </button>
+            </div>
+            <dialog
+              class="finding-dialog"
+              id="finding-dialog-4"
+              data-finding-dialog-id="release-workflow-deprecated-actions"
+              aria-labelledby="finding-dialog-4-title"
+            >
+              <div class="dialog-heading">
+                <div>
+                  <span class="label">Finding <span class="cjk-phrase">详情</span></span>
+                  <h3 id="finding-dialog-4-title">
+                    <span class="cjk-phrase">发布</span> workflow <span class="cjk-phrase">依赖</span>两个已被<span
+                      class="cjk-phrase"
+                      >官方</span
+                    ><span class="cjk-phrase">归档</span>弃用的 Action
+                  </h3>
+                </div>
+                <span class="pill neutral">Low</span>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">原因</span></span>
+                <p>
+                  已<span class="cjk-phrase">核实</span> .github/workflows/release-workflow.yml 第 40 行与第 58/69
+                  行<span class="cjk-phrase">分别</span><span class="cjk-phrase">使用</span> actions/create-release@v1
+                  与 actions/upload-release-asset@v1。这两个 Action 的<span class="cjk-phrase">官方</span
+                  ><span class="cjk-phrase">仓库</span>已被 GitHub <span class="cjk-phrase">标记</span>为 archived（自
+                  2021 年起<span class="cjk-phrase">不再</span><span class="cjk-phrase">维护</span>、<span
+                    class="cjk-phrase"
+                    >不再</span
+                  ><span class="cjk-phrase">接受</span><span class="cjk-phrase">修复</span>），是本<span
+                    class="cjk-phrase"
+                    >项目</span
+                  ><span class="cjk-phrase">唯一</span><span class="cjk-phrase">发布</span>链<span class="cjk-phrase"
+                    >路上</span
+                  >的<span class="cjk-phrase">长期</span>可<span class="cjk-phrase">维护</span>性<span
+                    class="cjk-phrase"
+                    >风险</span
+                  >；<span class="cjk-phrase">本次</span>未<span class="cjk-phrase">观察</span>到<span
+                    class="cjk-phrase"
+                    >它们</span
+                  ><span class="cjk-phrase">已经</span><span class="cjk-phrase">导致</span>过<span class="cjk-phrase"
+                    >实际</span
+                  ><span class="cjk-phrase">发布</span><span class="cjk-phrase">失败</span>，仅为已<span
+                    class="cjk-phrase"
+                    >确认</span
+                  >的<span class="cjk-phrase">维护</span><span class="cjk-phrase">状态</span
+                  ><span class="cjk-phrase">事实</span>。
+                </p>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">预期</span><span class="cjk-phrase">结果</span></span>
+                <ol>
+                  <li>
+                    <span class="cjk-phrase">发布</span> workflow <span class="cjk-phrase">使用</span
+                    ><span class="cjk-phrase">当前</span>受<span class="cjk-phrase">维护</span>的 Release
+                    <span class="cjk-phrase">创建</span>/上传<span class="cjk-phrase">方案</span>，<span
+                      class="cjk-phrase"
+                      >不再</span
+                    ><span class="cjk-phrase">依赖</span>已<span class="cjk-phrase">归档</span>的 Action
+                  </li>
+                </ol>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">验收</span><span class="cjk-phrase">检查</span></span>
+                <ul>
+                  <li>
+                    打<span class="cjk-phrase">一个</span><span class="cjk-phrase">测试</span> tag（在<span
+                      class="cjk-phrase"
+                      >允许</span
+                    >的<span class="cjk-phrase">分支</span>/<span class="cjk-phrase">仓库</span
+                    ><span class="cjk-phrase">权限</span>下）<span class="cjk-phrase">触发</span>该 workflow，<span
+                      class="cjk-phrase"
+                      >确认</span
+                    >
+                    Release <span class="cjk-phrase">创建</span><span class="cjk-phrase">成功</span>且两个 zip
+                    <span class="cjk-phrase">资产</span>均<span class="cjk-phrase">正确</span>上传；若<span
+                      class="cjk-phrase"
+                      >不便</span
+                    ><span class="cjk-phrase">实际</span>打 tag，<span class="cjk-phrase">至少</span
+                    ><span class="cjk-phrase">确认</span>新 Action 的<span class="cjk-phrase">输入</span
+                    ><span class="cjk-phrase">参数</span>与<span class="cjk-phrase">现有</span> asset_path/asset_name
+                    语义等价
+                  </li>
+                </ul>
+              </div>
+              <div class="dialog-actions">
+                <button
+                  type="button"
+                  class="action-button secondary"
+                  data-copy-finding="release-workflow-deprecated-actions"
+                  aria-label="复制 AI 修复: 发布 workflow 依赖两个已被官方归档弃用的 Action"
+                >
+                  <span class="cjk-phrase">复制</span> AI <span class="cjk-phrase">修复</span>
+                </button>
+                <button type="button" class="action-button ghost" data-close-finding-dialog="finding-dialog-4">
+                  <span class="cjk-phrase">关闭</span>
+                </button>
+              </div>
+            </dialog>
+          </article>
+          <article class="finding-card" data-finding-id="missing-instruction-routing-for-feature-code">
+            <div class="finding-card-main">
+              <div class="finding-meta">
+                <span class="pill neutral">Low</span>
+                <span class="pill neutral"
+                  ><span class="cjk-phrase">任务</span><span class="cjk-phrase">理解</span></span
+                >
+              </div>
+              <h3>
+                <span class="cjk-phrase">仓库</span><span class="cjk-phrase">缺少</span
+                ><span class="cjk-phrase">覆盖</span><span class="cjk-phrase">功能</span
+                ><span class="cjk-phrase">代码</span>改动的<span class="cjk-phrase">指令</span>路由，<span
+                  class="cjk-phrase"
+                  >现有</span
+                >文档仅<span class="cjk-phrase">覆盖</span><span class="cjk-phrase">视觉</span
+                ><span class="cjk-phrase">决策</span>
+              </h3>
+              <p class="finding-preview">
+                已<span class="cjk-phrase">核实</span><span class="cjk-phrase">仓库</span>内<span class="cjk-phrase"
+                  >没有</span
+                >
+                AGENTS.md（根<span class="cjk-phrase">目录</span>与嵌套<span class="cjk-phrase">目录</span>均为
+                0）。已<span class="cjk-phrase">核实</span><span class="cjk-phrase">仓库</span>内<span
+                  class="cjk-phrase"
+                  >唯一</span
+                >的<span class="cjk-phrase">项目</span>级<span class="cjk-phrase">指令</span>文档 .impeccable.md
+                <span class="cjk-phrase">全文</span><span class="cjk-phrase">内容</span>仅<span class="cjk-phrase"
+                  >规定</span
+                ><span class="cjk-phrase">品牌</span><span class="cjk-phrase">个性</span>、<span class="cjk-phrase"
+                  >配色</span
+                >、字重与动效等<span class="cjk-phrase">视觉</span><span class="cjk-phrase">决策</span>，未<span
+                  class="cjk-phrase"
+                  >提及</span
+                ><span class="cjk-phrase">功能</span>模块<span class="cjk-phrase">归位</span>、<span class="cjk-phrase"
+                  >错误</span
+                ><span class="cjk-phrase">处理</span><span class="cjk-phrase">约定</span>或 manifest
+                <span class="cjk-phrase">权限</span><span class="cjk-phrase">变更</span
+                ><span class="cjk-phrase">流程</span>。<span class="cjk-phrase">本次</span
+                ><span class="cjk-phrase">新增</span>的<span class="cjk-phrase">核心</span
+                ><span class="cjk-phrase">文件</span> src/utils/export.ts <span class="cjk-phrase">落在</span
+                ><span class="cjk-phrase">结构</span><span class="cjk-phrase">松散</span>的 src/utils
+                <span class="cjk-phrase">目录</span>下（该<span class="cjk-phrase">目录</span>未被<span
+                  class="cjk-phrase"
+                  >识别</span
+                >为高<span class="cjk-phrase">置信</span>度的<span class="cjk-phrase">核心</span
+                ><span class="cjk-phrase">边界</span>），<span class="cjk-phrase">印证</span>了新<span
+                  class="cjk-phrase"
+                  >功能</span
+                ><span class="cjk-phrase">代码</span>改动在本<span class="cjk-phrase">仓库</span>内<span
+                  class="cjk-phrase"
+                  >缺乏</span
+                >可<span class="cjk-phrase">发现</span>的<span class="cjk-phrase">归位</span
+                ><span class="cjk-phrase">指引</span>。
+              </p>
+            </div>
+            <div class="finding-actions">
+              <button
+                type="button"
+                class="action-button secondary"
+                data-copy-finding="missing-instruction-routing-for-feature-code"
+                aria-label="复制 AI 修复: 仓库缺少覆盖功能代码改动的指令路由，现有文档仅覆盖视觉决策"
+              >
+                <span class="cjk-phrase">复制</span> AI <span class="cjk-phrase">修复</span>
+              </button>
+              <button
+                type="button"
+                class="action-button ghost"
+                data-view-finding-dialog="finding-dialog-5"
+                aria-label="查看详情: 仓库缺少覆盖功能代码改动的指令路由，现有文档仅覆盖视觉决策"
+              >
+                <span class="cjk-phrase">查看</span><span class="cjk-phrase">详情</span>
+              </button>
+            </div>
+            <dialog
+              class="finding-dialog"
+              id="finding-dialog-5"
+              data-finding-dialog-id="missing-instruction-routing-for-feature-code"
+              aria-labelledby="finding-dialog-5-title"
+            >
+              <div class="dialog-heading">
+                <div>
+                  <span class="label">Finding <span class="cjk-phrase">详情</span></span>
+                  <h3 id="finding-dialog-5-title">
+                    <span class="cjk-phrase">仓库</span><span class="cjk-phrase">缺少</span
+                    ><span class="cjk-phrase">覆盖</span><span class="cjk-phrase">功能</span
+                    ><span class="cjk-phrase">代码</span>改动的<span class="cjk-phrase">指令</span>路由，<span
+                      class="cjk-phrase"
+                      >现有</span
+                    >文档仅<span class="cjk-phrase">覆盖</span><span class="cjk-phrase">视觉</span
+                    ><span class="cjk-phrase">决策</span>
+                  </h3>
+                </div>
+                <span class="pill neutral">Low</span>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">原因</span></span>
+                <p>
+                  已<span class="cjk-phrase">核实</span><span class="cjk-phrase">仓库</span>内<span class="cjk-phrase"
+                    >没有</span
+                  >
+                  AGENTS.md（根<span class="cjk-phrase">目录</span>与嵌套<span class="cjk-phrase">目录</span>均为
+                  0）。已<span class="cjk-phrase">核实</span><span class="cjk-phrase">仓库</span>内<span
+                    class="cjk-phrase"
+                    >唯一</span
+                  >的<span class="cjk-phrase">项目</span>级<span class="cjk-phrase">指令</span>文档 .impeccable.md
+                  <span class="cjk-phrase">全文</span><span class="cjk-phrase">内容</span>仅<span class="cjk-phrase"
+                    >规定</span
+                  ><span class="cjk-phrase">品牌</span><span class="cjk-phrase">个性</span>、<span class="cjk-phrase"
+                    >配色</span
+                  >、字重与动效等<span class="cjk-phrase">视觉</span><span class="cjk-phrase">决策</span>，未<span
+                    class="cjk-phrase"
+                    >提及</span
+                  ><span class="cjk-phrase">功能</span>模块<span class="cjk-phrase">归位</span>、<span
+                    class="cjk-phrase"
+                    >错误</span
+                  ><span class="cjk-phrase">处理</span><span class="cjk-phrase">约定</span>或 manifest
+                  <span class="cjk-phrase">权限</span><span class="cjk-phrase">变更</span
+                  ><span class="cjk-phrase">流程</span>。<span class="cjk-phrase">本次</span
+                  ><span class="cjk-phrase">新增</span>的<span class="cjk-phrase">核心</span
+                  ><span class="cjk-phrase">文件</span> src/utils/export.ts <span class="cjk-phrase">落在</span
+                  ><span class="cjk-phrase">结构</span><span class="cjk-phrase">松散</span>的 src/utils
+                  <span class="cjk-phrase">目录</span>下（该<span class="cjk-phrase">目录</span>未被<span
+                    class="cjk-phrase"
+                    >识别</span
+                  >为高<span class="cjk-phrase">置信</span>度的<span class="cjk-phrase">核心</span
+                  ><span class="cjk-phrase">边界</span>），<span class="cjk-phrase">印证</span>了新<span
+                    class="cjk-phrase"
+                    >功能</span
+                  ><span class="cjk-phrase">代码</span>改动在本<span class="cjk-phrase">仓库</span>内<span
+                    class="cjk-phrase"
+                    >缺乏</span
+                  >可<span class="cjk-phrase">发现</span>的<span class="cjk-phrase">归位</span
+                  ><span class="cjk-phrase">指引</span>。
+                </p>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">预期</span><span class="cjk-phrase">结果</span></span>
+                <ol>
+                  <li>
+                    为<span class="cjk-phrase">功能</span>性<span class="cjk-phrase">代码</span>改动<span
+                      class="cjk-phrase"
+                      >新增</span
+                    ><span class="cjk-phrase">一份</span><span class="cjk-phrase">最小</span>的<span class="cjk-phrase"
+                      >项目</span
+                    ><span class="cjk-phrase">指令</span><span class="cjk-phrase">文件</span>，<span class="cjk-phrase"
+                      >说明</span
+                    >模块<span class="cjk-phrase">归位</span><span class="cjk-phrase">约定</span>、<span
+                      class="cjk-phrase"
+                      >错误</span
+                    ><span class="cjk-phrase">处理</span>/<span class="cjk-phrase">日志</span
+                    ><span class="cjk-phrase">约定</span>与 manifest <span class="cjk-phrase">权限</span
+                    ><span class="cjk-phrase">变更</span><span class="cjk-phrase">需要</span
+                    ><span class="cjk-phrase">注意</span>的<span class="cjk-phrase">事项</span>，<span
+                      class="cjk-phrase"
+                      >并与</span
+                    >
+                    .impeccable.md 的<span class="cjk-phrase">视觉</span><span class="cjk-phrase">决策</span
+                    ><span class="cjk-phrase">范围</span><span class="cjk-phrase">明确</span
+                    ><span class="cjk-phrase">分工</span>
+                  </li>
+                </ol>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">验收</span><span class="cjk-phrase">检查</span></span>
+                <ul>
+                  <li>
+                    通读新<span class="cjk-phrase">文件</span>，<span class="cjk-phrase">确认</span>它能让<span
+                      class="cjk-phrase"
+                      >一个</span
+                    >不<span class="cjk-phrase">熟悉</span>本<span class="cjk-phrase">仓库</span>的 Agent
+                    <span class="cjk-phrase">判断</span><span class="cjk-phrase">本次</span
+                    ><span class="cjk-phrase">新增</span>的 src/utils/export.ts <span class="cjk-phrase">应该</span
+                    ><span class="cjk-phrase">归位</span>在<span class="cjk-phrase">哪里</span>、<span
+                      class="cjk-phrase"
+                      >失败</span
+                    ><span class="cjk-phrase">路径</span>该<span class="cjk-phrase">怎么</span
+                    ><span class="cjk-phrase">记录</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="dialog-actions">
+                <button
+                  type="button"
+                  class="action-button secondary"
+                  data-copy-finding="missing-instruction-routing-for-feature-code"
+                  aria-label="复制 AI 修复: 仓库缺少覆盖功能代码改动的指令路由，现有文档仅覆盖视觉决策"
+                >
+                  <span class="cjk-phrase">复制</span> AI <span class="cjk-phrase">修复</span>
+                </button>
+                <button type="button" class="action-button ghost" data-close-finding-dialog="finding-dialog-5">
+                  <span class="cjk-phrase">关闭</span>
+                </button>
+              </div>
+            </dialog>
+          </article>
+          <article class="finding-card" data-finding-id="workspace-config-change-missing-doc-sync">
+            <div class="finding-card-main">
+              <div class="finding-meta">
+                <span class="pill neutral">Low</span>
+                <span class="pill neutral"
+                  ><span class="cjk-phrase">任务</span><span class="cjk-phrase">理解</span></span
+                >
+              </div>
+              <h3>
+                <span class="cjk-phrase">本次</span>改动<span class="cjk-phrase">引入</span> pnpm workspace
+                <span class="cjk-phrase">结构</span>，但未<span class="cjk-phrase">同步</span
+                ><span class="cjk-phrase">任何</span>文档<span class="cjk-phrase">说明</span>
+              </h3>
+              <p class="finding-preview">
+                core-change-watch 的 change-drift <span class="cjk-phrase">工具</span
+                ><span class="cjk-phrase">确定</span>性检出：<span class="cjk-phrase">本次</span>未<span
+                  class="cjk-phrase"
+                  >提交</span
+                >改动<span class="cjk-phrase">修改</span>了 package.json 并<span class="cjk-phrase">新增</span>了未<span
+                  class="cjk-phrase"
+                  >跟踪</span
+                >的 pnpm-workspace.yaml（<span class="cjk-phrase">触发</span><span class="cjk-phrase">文件</span>），但
+                changedFiles 中<span class="cjk-phrase">没有</span><span class="cjk-phrase">任何</span> documentation
+                <span class="cjk-phrase">角色</span>的<span class="cjk-phrase">文件</span>（<span class="cjk-phrase"
+                  >缺失</span
+                >的<span class="cjk-phrase">伴随</span><span class="cjk-phrase">角色</span>为 documentation，<span
+                  class="cjk-phrase"
+                  >候选</span
+                ><span class="cjk-phrase">伴随</span><span class="cjk-phrase">文件</span>为 README.md）。这是<span
+                  class="cjk-phrase"
+                  >工具</span
+                ><span class="cjk-phrase">直接</span>检出的<span class="cjk-phrase">确定</span>性<span
+                  class="cjk-phrase"
+                  >配置</span
+                >-文档<span class="cjk-phrase">漂移</span>，而非<span class="cjk-phrase">相似</span>度或<span
+                  class="cjk-phrase"
+                  >计数</span
+                ><span class="cjk-phrase">推断</span>。
+              </p>
+            </div>
+            <div class="finding-actions">
+              <button
+                type="button"
+                class="action-button secondary"
+                data-copy-finding="workspace-config-change-missing-doc-sync"
+                aria-label="复制 AI 修复: 本次改动引入 pnpm workspace 结构，但未同步任何文档说明"
+              >
+                <span class="cjk-phrase">复制</span> AI <span class="cjk-phrase">修复</span>
+              </button>
+              <button
+                type="button"
+                class="action-button ghost"
+                data-view-finding-dialog="finding-dialog-6"
+                aria-label="查看详情: 本次改动引入 pnpm workspace 结构，但未同步任何文档说明"
+              >
+                <span class="cjk-phrase">查看</span><span class="cjk-phrase">详情</span>
+              </button>
+            </div>
+            <dialog
+              class="finding-dialog"
+              id="finding-dialog-6"
+              data-finding-dialog-id="workspace-config-change-missing-doc-sync"
+              aria-labelledby="finding-dialog-6-title"
+            >
+              <div class="dialog-heading">
+                <div>
+                  <span class="label">Finding <span class="cjk-phrase">详情</span></span>
+                  <h3 id="finding-dialog-6-title">
+                    <span class="cjk-phrase">本次</span>改动<span class="cjk-phrase">引入</span> pnpm workspace
+                    <span class="cjk-phrase">结构</span>，但未<span class="cjk-phrase">同步</span
+                    ><span class="cjk-phrase">任何</span>文档<span class="cjk-phrase">说明</span>
+                  </h3>
+                </div>
+                <span class="pill neutral">Low</span>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">原因</span></span>
+                <p>
+                  core-change-watch 的 change-drift <span class="cjk-phrase">工具</span
+                  ><span class="cjk-phrase">确定</span>性检出：<span class="cjk-phrase">本次</span>未<span
+                    class="cjk-phrase"
+                    >提交</span
+                  >改动<span class="cjk-phrase">修改</span>了 package.json 并<span class="cjk-phrase">新增</span
+                  >了未<span class="cjk-phrase">跟踪</span>的 pnpm-workspace.yaml（<span class="cjk-phrase">触发</span
+                  ><span class="cjk-phrase">文件</span>），但 changedFiles 中<span class="cjk-phrase">没有</span
+                  ><span class="cjk-phrase">任何</span> documentation <span class="cjk-phrase">角色</span>的<span
+                    class="cjk-phrase"
+                    >文件</span
+                  >（<span class="cjk-phrase">缺失</span>的<span class="cjk-phrase">伴随</span
+                  ><span class="cjk-phrase">角色</span>为 documentation，<span class="cjk-phrase">候选</span
+                  ><span class="cjk-phrase">伴随</span><span class="cjk-phrase">文件</span>为 README.md）。这是<span
+                    class="cjk-phrase"
+                    >工具</span
+                  ><span class="cjk-phrase">直接</span>检出的<span class="cjk-phrase">确定</span>性<span
+                    class="cjk-phrase"
+                    >配置</span
+                  >-文档<span class="cjk-phrase">漂移</span>，而非<span class="cjk-phrase">相似</span>度或<span
+                    class="cjk-phrase"
+                    >计数</span
+                  ><span class="cjk-phrase">推断</span>。
+                </p>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">预期</span><span class="cjk-phrase">结果</span></span>
+                <ol>
+                  <li>
+                    README 或等价的<span class="cjk-phrase">项目</span>文档中<span class="cjk-phrase">说明</span
+                    ><span class="cjk-phrase">引入</span> pnpm workspace 的<span class="cjk-phrase">原因</span>与<span
+                      class="cjk-phrase"
+                      >影响</span
+                    >（<span class="cjk-phrase">例如</span><span class="cjk-phrase">是否</span
+                    ><span class="cjk-phrase">涉及</span>多包<span class="cjk-phrase">管理</span>），或<span
+                      class="cjk-phrase"
+                      >明确</span
+                    ><span class="cjk-phrase">记录</span><span class="cjk-phrase">当前</span
+                    ><span class="cjk-phrase">只是</span>单包<span class="cjk-phrase">场景</span>下的<span
+                      class="cjk-phrase"
+                      >准备</span
+                    >性<span class="cjk-phrase">变更</span>
+                  </li>
+                </ol>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">验收</span><span class="cjk-phrase">检查</span></span>
+                <ul>
+                  <li>
+                    通读<span class="cjk-phrase">补充</span>后的<span class="cjk-phrase">说明</span>，<span
+                      class="cjk-phrase"
+                      >确认</span
+                    >它<span class="cjk-phrase">准确</span><span class="cjk-phrase">反映</span> pnpm-workspace.yaml
+                    <span class="cjk-phrase">当前</span>的<span class="cjk-phrase">实际</span
+                    ><span class="cjk-phrase">作用</span><span class="cjk-phrase">范围</span>，不<span
+                      class="cjk-phrase"
+                      >夸大</span
+                    ><span class="cjk-phrase">也不</span><span class="cjk-phrase">遗漏</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="dialog-actions">
+                <button
+                  type="button"
+                  class="action-button secondary"
+                  data-copy-finding="workspace-config-change-missing-doc-sync"
+                  aria-label="复制 AI 修复: 本次改动引入 pnpm workspace 结构，但未同步任何文档说明"
+                >
+                  <span class="cjk-phrase">复制</span> AI <span class="cjk-phrase">修复</span>
+                </button>
+                <button type="button" class="action-button ghost" data-close-finding-dialog="finding-dialog-6">
+                  <span class="cjk-phrase">关闭</span>
+                </button>
+              </div>
+            </dialog>
+          </article>
+          <article class="finding-card" data-finding-id="learning-capture-evidence-gap">
+            <div class="finding-card-main">
+              <div class="finding-meta">
+                <span class="pill neutral">Low</span>
+                <span class="pill neutral"
+                  ><span class="cjk-phrase">经验</span><span class="cjk-phrase">沉淀</span></span
+                >
+              </div>
+              <h3>
+                <span class="cjk-phrase">生命</span><span class="cjk-phrase">周期</span
+                ><span class="cjk-phrase">机会</span><span class="cjk-phrase">识别</span>的<span class="cjk-phrase"
+                  >证据</span
+                ><span class="cjk-phrase">边界</span><span class="cjk-phrase">不足</span>以<span class="cjk-phrase"
+                  >支持</span
+                ><span class="cjk-phrase">重复</span><span class="cjk-phrase">工作</span>流或<span class="cjk-phrase"
+                  >知识</span
+                ><span class="cjk-phrase">沉淀</span><span class="cjk-phrase">方面</span>的<span class="cjk-phrase"
+                  >结论</span
+                >
+              </h3>
+              <p class="finding-preview">
+                <span class="cjk-phrase">本次</span><span class="cjk-phrase">评审</span
+                ><span class="cjk-phrase">窗口</span>内<span class="cjk-phrase">只有</span> 1 个<span class="cjk-phrase"
+                  >符合</span
+                ><span class="cjk-phrase">条件</span>的<span class="cjk-phrase">会话</span>（eligibleSessions=1），<span
+                  class="cjk-phrase"
+                  >其中</span
+                >
+                12 个<span class="cjk-phrase">任务</span><span class="cjk-phrase">片段</span>里有 10 个因<span
+                  class="cjk-phrase"
+                  >无法</span
+                ><span class="cjk-phrase">识别</span>出<span class="cjk-phrase">用户</span
+                ><span class="cjk-phrase">请求</span><span class="cjk-phrase">边界</span>而被<span class="cjk-phrase"
+                  >排除</span
+                >，仅 2 个<span class="cjk-phrase">候选</span><span class="cjk-phrase">晋升</span>，且<span
+                  class="cjk-phrase"
+                  >二者</span
+                ><span class="cjk-phrase">同属</span><span class="cjk-phrase">一个</span> contextGroup（不<span
+                  class="cjk-phrase"
+                  >构成</span
+                ><span class="cjk-phrase">独立</span><span class="cjk-phrase">可比</span> Episode）。<span
+                  class="cjk-phrase"
+                  >用于</span
+                ><span class="cjk-phrase">重复</span><span class="cjk-phrase">工作</span>流首轮聚类的 requestRoots
+                字段在<span class="cjk-phrase">本次</span> envelope 中<span class="cjk-phrase">不存在</span>，<span
+                  class="cjk-phrase"
+                  >导致</span
+                ><span class="cjk-phrase">标准</span>聚类<span class="cjk-phrase">流程</span>在<span class="cjk-phrase"
+                  >结构</span
+                >上<span class="cjk-phrase">无法</span><span class="cjk-phrase">执行</span>。这<span class="cjk-phrase"
+                  >既不是</span
+                ><span class="cjk-phrase">一次</span><span class="cjk-phrase">支持</span>某个<span class="cjk-phrase"
+                  >具体</span
+                ><span class="cjk-phrase">重复</span><span class="cjk-phrase">候选</span>的<span class="cjk-phrase"
+                  >结果</span
+                >，<span class="cjk-phrase">也不是</span><span class="cjk-phrase">一次</span
+                ><span class="cjk-phrase">明确</span>、<span class="cjk-phrase">充分</span>的无<span class="cjk-phrase"
+                  >候选</span
+                ><span class="cjk-phrase">清洁</span><span class="cjk-phrase">结论</span>，<span class="cjk-phrase"
+                  >而是</span
+                ><span class="cjk-phrase">证据</span><span class="cjk-phrase">覆盖</span
+                ><span class="cjk-phrase">边界</span><span class="cjk-phrase">本身</span
+                ><span class="cjk-phrase">不足</span><span class="cjk-phrase">以下</span
+                ><span class="cjk-phrase">判断</span>，按<span class="cjk-phrase">模型</span
+                ><span class="cjk-phrase">要求</span><span class="cjk-phrase">需要</span
+                ><span class="cjk-phrase">保留</span>为 evidence-gap 类<span class="cjk-phrase">发现</span>，<span
+                  class="cjk-phrase"
+                  >而不是</span
+                ><span class="cjk-phrase">直接</span><span class="cjk-phrase">判定</span>为无<span class="cjk-phrase"
+                  >缺口</span
+                >。
+              </p>
+            </div>
+            <div class="finding-actions">
+              <button
+                type="button"
+                class="action-button secondary"
+                data-copy-finding="learning-capture-evidence-gap"
+                aria-label="复制 AI 修复: 生命周期机会识别的证据边界不足以支持重复工作流或知识沉淀方面的结论"
+              >
+                <span class="cjk-phrase">复制</span> AI <span class="cjk-phrase">修复</span>
+              </button>
+              <button
+                type="button"
+                class="action-button ghost"
+                data-view-finding-dialog="finding-dialog-7"
+                aria-label="查看详情: 生命周期机会识别的证据边界不足以支持重复工作流或知识沉淀方面的结论"
+              >
+                <span class="cjk-phrase">查看</span><span class="cjk-phrase">详情</span>
+              </button>
+            </div>
+            <dialog
+              class="finding-dialog"
+              id="finding-dialog-7"
+              data-finding-dialog-id="learning-capture-evidence-gap"
+              aria-labelledby="finding-dialog-7-title"
+            >
+              <div class="dialog-heading">
+                <div>
+                  <span class="label">Finding <span class="cjk-phrase">详情</span></span>
+                  <h3 id="finding-dialog-7-title">
+                    <span class="cjk-phrase">生命</span><span class="cjk-phrase">周期</span
+                    ><span class="cjk-phrase">机会</span><span class="cjk-phrase">识别</span>的<span class="cjk-phrase"
+                      >证据</span
+                    ><span class="cjk-phrase">边界</span><span class="cjk-phrase">不足</span>以<span class="cjk-phrase"
+                      >支持</span
+                    ><span class="cjk-phrase">重复</span><span class="cjk-phrase">工作</span>流或<span
+                      class="cjk-phrase"
+                      >知识</span
+                    ><span class="cjk-phrase">沉淀</span><span class="cjk-phrase">方面</span>的<span class="cjk-phrase"
+                      >结论</span
+                    >
+                  </h3>
+                </div>
+                <span class="pill neutral">Low</span>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">原因</span></span>
+                <p>
+                  <span class="cjk-phrase">本次</span><span class="cjk-phrase">评审</span
+                  ><span class="cjk-phrase">窗口</span>内<span class="cjk-phrase">只有</span> 1 个<span
+                    class="cjk-phrase"
+                    >符合</span
+                  ><span class="cjk-phrase">条件</span>的<span class="cjk-phrase">会话</span
+                  >（eligibleSessions=1），<span class="cjk-phrase">其中</span> 12 个<span class="cjk-phrase">任务</span
+                  ><span class="cjk-phrase">片段</span>里有 10 个因<span class="cjk-phrase">无法</span
+                  ><span class="cjk-phrase">识别</span>出<span class="cjk-phrase">用户</span
+                  ><span class="cjk-phrase">请求</span><span class="cjk-phrase">边界</span>而被<span class="cjk-phrase"
+                    >排除</span
+                  >，仅 2 个<span class="cjk-phrase">候选</span><span class="cjk-phrase">晋升</span>，且<span
+                    class="cjk-phrase"
+                    >二者</span
+                  ><span class="cjk-phrase">同属</span><span class="cjk-phrase">一个</span> contextGroup（不<span
+                    class="cjk-phrase"
+                    >构成</span
+                  ><span class="cjk-phrase">独立</span><span class="cjk-phrase">可比</span> Episode）。<span
+                    class="cjk-phrase"
+                    >用于</span
+                  ><span class="cjk-phrase">重复</span><span class="cjk-phrase">工作</span>流首轮聚类的 requestRoots
+                  字段在<span class="cjk-phrase">本次</span> envelope 中<span class="cjk-phrase">不存在</span>，<span
+                    class="cjk-phrase"
+                    >导致</span
+                  ><span class="cjk-phrase">标准</span>聚类<span class="cjk-phrase">流程</span>在<span
+                    class="cjk-phrase"
+                    >结构</span
+                  >上<span class="cjk-phrase">无法</span><span class="cjk-phrase">执行</span>。这<span
+                    class="cjk-phrase"
+                    >既不是</span
+                  ><span class="cjk-phrase">一次</span><span class="cjk-phrase">支持</span>某个<span class="cjk-phrase"
+                    >具体</span
+                  ><span class="cjk-phrase">重复</span><span class="cjk-phrase">候选</span>的<span class="cjk-phrase"
+                    >结果</span
+                  >，<span class="cjk-phrase">也不是</span><span class="cjk-phrase">一次</span
+                  ><span class="cjk-phrase">明确</span>、<span class="cjk-phrase">充分</span>的无<span
+                    class="cjk-phrase"
+                    >候选</span
+                  ><span class="cjk-phrase">清洁</span><span class="cjk-phrase">结论</span>，<span class="cjk-phrase"
+                    >而是</span
+                  ><span class="cjk-phrase">证据</span><span class="cjk-phrase">覆盖</span
+                  ><span class="cjk-phrase">边界</span><span class="cjk-phrase">本身</span
+                  ><span class="cjk-phrase">不足</span><span class="cjk-phrase">以下</span
+                  ><span class="cjk-phrase">判断</span>，按<span class="cjk-phrase">模型</span
+                  ><span class="cjk-phrase">要求</span><span class="cjk-phrase">需要</span
+                  ><span class="cjk-phrase">保留</span>为 evidence-gap 类<span class="cjk-phrase">发现</span>，<span
+                    class="cjk-phrase"
+                    >而不是</span
+                  ><span class="cjk-phrase">直接</span><span class="cjk-phrase">判定</span>为无<span class="cjk-phrase"
+                    >缺口</span
+                  >。
+                </p>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">预期</span><span class="cjk-phrase">结果</span></span>
+                <ol>
+                  <li>
+                    在<span class="cjk-phrase">纳入</span><span class="cjk-phrase">更多</span
+                    ><span class="cjk-phrase">符合</span><span class="cjk-phrase">条件</span>的<span class="cjk-phrase"
+                      >会话</span
+                    >、或补齐 requestRoots 等聚类<span class="cjk-phrase">所需</span>字段后，<span class="cjk-phrase"
+                      >重新</span
+                    ><span class="cjk-phrase">评估</span><span class="cjk-phrase">是否</span
+                    ><span class="cjk-phrase">存在</span>跨<span class="cjk-phrase">会话</span>的<span
+                      class="cjk-phrase"
+                      >重复</span
+                    ><span class="cjk-phrase">功能</span><span class="cjk-phrase">实现</span>/<span class="cjk-phrase"
+                      >导出</span
+                    >类<span class="cjk-phrase">需求</span><span class="cjk-phrase">模式</span>
+                  </li>
+                </ol>
+              </div>
+              <div class="dialog-section">
+                <span class="label"><span class="cjk-phrase">验收</span><span class="cjk-phrase">检查</span></span>
+                <ul>
+                  <li>
+                    下<span class="cjk-phrase">一次</span> better-harness <span class="cjk-phrase">评审</span>时<span
+                      class="cjk-phrase"
+                      >检查</span
+                    >
+                    session lane 的 admission/candidateSelection <span class="cjk-phrase">是否</span
+                    ><span class="cjk-phrase">覆盖</span>了<span class="cjk-phrase">更多</span
+                    ><span class="cjk-phrase">会话</span>，并<span class="cjk-phrase">确认</span
+                    ><span class="cjk-phrase">是否</span>已能<span class="cjk-phrase">支持</span>或<span
+                      class="cjk-phrase"
+                      >排除</span
+                    ><span class="cjk-phrase">重复</span><span class="cjk-phrase">模式</span
+                    ><span class="cjk-phrase">判断</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="dialog-actions">
+                <button
+                  type="button"
+                  class="action-button secondary"
+                  data-copy-finding="learning-capture-evidence-gap"
+                  aria-label="复制 AI 修复: 生命周期机会识别的证据边界不足以支持重复工作流或知识沉淀方面的结论"
+                >
+                  <span class="cjk-phrase">复制</span> AI <span class="cjk-phrase">修复</span>
+                </button>
+                <button type="button" class="action-button ghost" data-close-finding-dialog="finding-dialog-7">
+                  <span class="cjk-phrase">关闭</span>
+                </button>
+              </div>
+            </dialog>
+          </article>
+        </div>
+      </section>
+      <section class="section" data-section="customize" aria-labelledby="section-customize">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">04 · <span class="cjk-phrase">能力</span></span>
+            <h2 id="section-customize">Agent 自<span class="cjk-phrase">定义</span></h2>
+          </div>
+          <p>
+            已<span class="cjk-phrase">检查</span>的<span class="cjk-phrase">项目</span>与<span class="cjk-phrase"
+              >授权</span
+            ><span class="cjk-phrase">宿主</span><span class="cjk-phrase">能力</span>面。
+          </p>
+        </div>
+        <div class="custom-grid">
+          <article>
+            <span class="custom-mark">W</span>
+            <div>
+              <h3>Workflows</h3>
+              <p>Project · 1</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="section" data-section="methodology" aria-labelledby="section-methodology">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">05 · <span class="cjk-phrase">边界</span></span>
+            <h2 id="section-methodology"><span class="cjk-phrase">证据</span>与<span class="cjk-phrase">方法</span></h2>
+          </div>
+          <p>
+            仅<span class="cjk-phrase">使用</span><span class="cjk-phrase">读者</span
+            ><span class="cjk-phrase">安全</span><span class="cjk-phrase">证据</span>。
+          </p>
+        </div>
+        <div class="evidence-grid">
+          <div>
+            <span><span class="cjk-phrase">证据</span><span class="cjk-phrase">模式</span></span
+            ><strong>—</strong>
+          </div>
+          <div>
+            <span><span class="cjk-phrase">任务</span> Episode</span><strong>0</strong>
+          </div>
+          <div>
+            <span>含<span class="cjk-phrase">编辑</span> Episode</span><strong>0</strong>
+          </div>
+          <div>
+            <span><span class="cjk-phrase">抽样</span></span
+            ><strong>0 / 0</strong>
+          </div>
+          <div>
+            <span><span class="cjk-phrase">可信度</span></span
+            ><strong>—</strong>
+          </div>
+          <div>
+            <span><span class="cjk-phrase">学习</span><span class="cjk-phrase">状态</span></span
+            ><strong>—</strong>
+          </div>
+        </div>
+
+        <p class="method-note">
+          <span class="cjk-phrase">活动</span><span class="cjk-phrase">总量</span>只<span class="cjk-phrase">描述</span
+          ><span class="cjk-phrase">用量</span>，不<span class="cjk-phrase">直接</span
+          ><span class="cjk-phrase">代表</span><span class="cjk-phrase">质量</span>、<span class="cjk-phrase">效率</span
+          >或<span class="cjk-phrase">节省</span>。<span class="cjk-phrase">流畅</span>度<span class="cjk-phrase"
+            >结论</span
+          ><span class="cjk-phrase">来自</span>已<span class="cjk-phrase">复核</span><span class="cjk-phrase">任务</span
+          ><span class="cjk-phrase">样本</span>，并受已<span class="cjk-phrase">保留</span
+          ><span class="cjk-phrase">证据</span><span class="cjk-phrase">边界</span
+          ><span class="cjk-phrase">约束</span>。
+        </p>
+      </section>
+      <footer>
+        由同<span class="cjk-phrase">一份</span>已<span class="cjk-phrase">复核</span> Harness source
+        <span class="cjk-phrase">生成</span> · 自<span class="cjk-phrase">包含</span> Codex HTML
+      </footer>
+    </main>
+    <dialog
+      id="manual-copy-dialog"
+      class="manual-copy-dialog"
+      aria-labelledby="manual-copy-title"
+      aria-describedby="manual-copy-description"
+    >
+      <div class="dialog-heading">
+        <div>
+          <span class="label">手动<span class="cjk-phrase">复制</span></span>
+          <h3 id="manual-copy-title">
+            <span class="cjk-phrase">复制</span> AI <span class="cjk-phrase">修复</span
+            ><span class="cjk-phrase">提示</span>词
+          </h3>
+        </div>
+      </div>
+      <p id="manual-copy-description">
+        <span class="cjk-phrase">自动</span><span class="cjk-phrase">复制</span>被<span class="cjk-phrase">阻止</span
+        >，<span class="cjk-phrase">下面</span>已选中<span class="cjk-phrase">完整</span
+        ><span class="cjk-phrase">提示</span>词。
+      </p>
+      <textarea id="manual-copy-text" readonly aria-label="AI 修复提示词"></textarea>
+      <div class="dialog-actions">
+        <button type="button" class="action-button ghost" data-close-finding-dialog="manual-copy-dialog">
+          <span class="cjk-phrase">关闭</span>
+        </button>
+      </div>
+    </dialog>
+    <script id="harness-report-data" type="application/json">
+      {
+        "findings": [
+          {
+            "id": "change-validation-no-check-for-core-export-module",
+            "aiFixPrompt": "/better-harness fix this issue\n\n为 src/utils/export.ts 中的核心导出逻辑（copyMarkdownToClipboard/exportMarkdown/exportMarkdownZip/exportPDF/exportHTML）建立最小可行的自动化验证：\n1. 引入项目当前缺失的测试框架（建议 vitest，与 Vite/WXT 生态一致），为 Markdown 转换、ZIP 打包、文件名清理、图片扩展名解析等纯函数编写单元测试。\n2. 在 .github/workflows 下新增一个在 push/pull_request 时触发的 CI job，执行 pnpm lint 与 pnpm compile（vue-tsc --noEmit）。\n3. 不要改动现有 release-workflow.yml 的发布触发条件。\n\n## Validation\n\n- 运行新增的测试套件并确认通过\n- 运行 pnpm lint 与 pnpm compile 确认新 CI job 可在本地等价复现"
+          },
+          {
+            "id": "export-failure-silent-swallow-weak-logging",
+            "aiFixPrompt": "/better-harness fix this issue\n\n修改 src/utils/export.ts：\n1. 为每次导出操作生成一个短生命周期的关联标识（如文章标题+时间戳），在图片下载失败（第 144-152 行附近）与样式表拉取失败（第 279-286 行附近）的日志中携带该标识与文章标题/URL，替换当前无标识的 console.error 与完全静默的空 catch。\n2. 汇总失败的图片/样式数量，在对应导出函数（exportMarkdownZip/exportHTML）完成后通过已有的 Toast 机制提示用户实际缺失的资源数，而不是让用户事后才发现产物不完整。\n3. 不引入新的日志库，沿用现有 console.* 用法与项目现有 Toast 组件。\n\n## Validation\n\n- 手动在一篇包含外链图片和内联样式的公众号文章上触发导出 ZIP/HTML，人为让一张图片 URL 失效，确认日志包含文章标题与失败链接，且 Toast 提示了缺失数量"
+          },
+          {
+            "id": "release-workflow-version-var-unset",
+            "aiFixPrompt": "/better-harness fix this issue\n\n修改 .github/workflows/release-workflow.yml：将 get-npm-version（package-version）步骤移到 Create Release 步骤之前，并把 Release body 中的 ${{ env.VERSION }} 替换为 ${{ steps.package-version.outputs.current-version }}（或在移动后的步骤中显式 echo \"VERSION=...\" \u003e\u003e $GITHUB_ENV 再复用 env.VERSION）。保持其余步骤顺序与上传逻辑不变。\n\n## Validation\n\n- 在本地用 act 或人工检查修改后的 YAML 语义，确认 Create Release 步骤执行时能拿到正确的版本号字符串\n- 确认两个上传步骤引用的 steps.package-version.outputs.current-version 依旧可用（不受步骤重排影响）"
+          },
+          {
+            "id": "release-workflow-deprecated-actions",
+            "aiFixPrompt": "/better-harness fix this issue\n\n将 .github/workflows/release-workflow.yml 中的 actions/create-release@v1 与 actions/upload-release-asset@v1 替换为当前受维护的等价方案（例如 softprops/action-gh-release，它可以在一步内同时创建 Release 并上传多个资产），保留现有的 tag 触发条件、Chrome/Firefox 双端 zip 产物与文件命名规则。\n\n## Validation\n\n- 打一个测试 tag（在允许的分支/仓库权限下）触发该 workflow，确认 Release 创建成功且两个 zip 资产均正确上传；若不便实际打 tag，至少确认新 Action 的输入参数与现有 asset_path/asset_name 语义等价"
+          },
+          {
+            "id": "missing-instruction-routing-for-feature-code",
+            "aiFixPrompt": "/better-harness fix this issue\n\n在仓库根目录新增一份精简的 AGENTS.md（或等价的项目指令文件），内容限定在功能性代码改动实际需要的最小约束：src 目录下各子目录（reader.content/utils/background/popup）的职责边界与新文件归位规则、导出/网络请求类失败路径的日志与提示约定、修改 wxt.config.ts 中 manifest 权限时需要说明的理由。明确它与 .impeccable.md（视觉/品牌决策）的分工，不要重复后者已覆盖的内容。\n\n## Validation\n\n- 通读新文件，确认它能让一个不熟悉本仓库的 Agent 判断本次新增的 src/utils/export.ts 应该归位在哪里、失败路径该怎么记录"
+          },
+          {
+            "id": "workspace-config-change-missing-doc-sync",
+            "aiFixPrompt": "/better-harness fix this issue\n\n在 README.md（或新增一个简短的 CONTRIBUTING 说明）中补充一段关于本次引入 pnpm-workspace.yaml 的说明：当前仓库是否已经或计划拆分为多个 package，pnpm-workspace.yaml 的具体作用范围。如果本次只是为某个依赖或工具链要求而添加、并无实际多包结构，也应明确写出这一点，避免后续贡献者误判仓库结构。\n\n## Validation\n\n- 通读补充后的说明，确认它准确反映 pnpm-workspace.yaml 当前的实际作用范围，不夸大也不遗漏"
+          },
+          {
+            "id": "learning-capture-evidence-gap",
+            "aiFixPrompt": "/better-harness fix this issue\n\n这是一个证据缺口类发现，不建议直接创建 Skill 或 Memory。下一次评审时，先确认 session-analysis 证据包是否已能提供 requestRoots 字段与更多符合条件的会话；如果后续窗口内出现至少两个独立可比的、围绕同一类需求（例如内容导出/复制类功能）的 Task Episode，再按 observed -\u003e built-in -\u003e configured -\u003e extend -\u003e create 的顺序判断是否需要新增可复用的 Skill 或 Memory，而不是在当前单会话证据下直接创建。\n\n## Validation\n\n- 下一次 better-harness 评审时检查 session lane 的 admission/candidateSelection 是否覆盖了更多会话，并确认是否已能支持或排除重复模式判断"
+          }
+        ]
+      }
+    </script>
+    <script id="harness-report-actions" type="application/json">
+      {
+        "reportRoute": ".claude/better-harness/2026-08-06/212809-Refined-WeChat-Reader/report.html",
+        "findings": [
+          { "id": "change-validation-no-check-for-core-export-module", "expectedRevision": 0 },
+          { "id": "export-failure-silent-swallow-weak-logging", "expectedRevision": 0 },
+          { "id": "release-workflow-version-var-unset", "expectedRevision": 0 },
+          { "id": "release-workflow-deprecated-actions", "expectedRevision": 0 },
+          { "id": "missing-instruction-routing-for-feature-code", "expectedRevision": 0 },
+          { "id": "workspace-config-change-missing-doc-sync", "expectedRevision": 0 },
+          { "id": "learning-capture-evidence-gap", "expectedRevision": 0 }
+        ]
+      }
+    </script>
+    <script id="harness-report-interactions">
+      ;(function installHtmlReportInteractions({
+        document,
+        navigator,
+        location,
+        labels,
+        schedule = (callback, delay) => globalThis.setTimeout(callback, delay),
+      }) {
+        document.documentElement.classList.remove('no-js')
+
+        function readJson(id) {
+          const element = document.getElementById(id)
+          if (!element) return { ok: false, value: null }
+          try {
+            return { ok: true, value: JSON.parse(element.textContent || '{}') }
+          } catch {
+            return { ok: false, value: null }
+          }
+        }
+
+        function hasOnlyKeys(value, keys) {
+          return (
+            value &&
+            typeof value === 'object' &&
+            !Array.isArray(value) &&
+            Object.keys(value).every((key) => keys.includes(key))
+          )
+        }
+
+        function safeReportRoute(value) {
+          if (typeof value !== 'string' || value.length === 0 || value.includes('\\')) return false
+          if (value.startsWith('/') || /^[A-Za-z]:/u.test(value)) return false
+          const segments = value.split('/')
+          return (
+            segments.at(-1) === 'report.html' &&
+            segments.every((segment) => segment && segment !== '.' && segment !== '..')
+          )
+        }
+
+        const reportDataState = readJson('harness-report-data')
+        const reportActionsState = readJson('harness-report-actions')
+        const prompts = new Map()
+        const actions = new Map()
+        let bindingMode = 'invalid'
+        let reportRoute = null
+
+        if (
+          reportDataState.ok &&
+          hasOnlyKeys(reportDataState.value, ['findings']) &&
+          Array.isArray(reportDataState.value.findings)
+        ) {
+          let validPrompts = true
+          for (const finding of reportDataState.value.findings) {
+            const id = String(finding?.id ?? '')
+            if (
+              !hasOnlyKeys(finding, ['id', 'aiFixPrompt']) ||
+              !id ||
+              typeof finding.aiFixPrompt !== 'string' ||
+              finding.aiFixPrompt.trim().length === 0 ||
+              prompts.has(id)
+            ) {
+              validPrompts = false
+              break
+            }
+            prompts.set(id, finding.aiFixPrompt)
+          }
+
+          const payload = reportActionsState.value
+          if (
+            validPrompts &&
+            reportActionsState.ok &&
+            hasOnlyKeys(payload, ['reportRoute', 'findings']) &&
+            Array.isArray(payload.findings)
+          ) {
+            let validActions = true
+            for (const finding of payload.findings) {
+              const id = String(finding?.id ?? '')
+              if (
+                !hasOnlyKeys(finding, ['id', 'expectedRevision']) ||
+                !id ||
+                !Number.isInteger(finding.expectedRevision) ||
+                finding.expectedRevision < 0 ||
+                actions.has(id)
+              ) {
+                validActions = false
+                break
+              }
+              actions.set(id, finding)
+            }
+            const sameIds = actions.size === prompts.size && [...prompts.keys()].every((id) => actions.has(id))
+            if (validActions && payload.reportRoute === null && actions.size === 0) {
+              bindingMode = 'empty'
+            } else if (validActions && safeReportRoute(payload.reportRoute) && sameIds) {
+              bindingMode = 'bound'
+              reportRoute = payload.reportRoute
+            }
+          }
+        }
+
+        function resolveBindingPaths() {
+          try {
+            const url = new URL(String(location?.href ?? ''))
+            if (url.protocol !== 'file:') return null
+            const pathname = decodeURIComponent(url.pathname)
+            const windowsDrive = /^\/[A-Za-z]:\//u.test(pathname)
+            const windowsUnc = Boolean(url.hostname)
+            const suffix = `/${reportRoute}`
+            const comparablePath = windowsDrive || windowsUnc ? pathname.toLowerCase() : pathname
+            const comparableSuffix = windowsDrive || windowsUnc ? suffix.toLowerCase() : suffix
+            if (!comparablePath.endsWith(comparableSuffix)) return null
+
+            const workspaceUrlPath = pathname.slice(0, pathname.length - suffix.length)
+            const reportDirectory = pathname.slice(0, pathname.lastIndexOf('/'))
+            const findingsUrlPath = `${reportDirectory}/findings.json`
+            const toNativePath = (value) => {
+              if (windowsDrive) return value.slice(1).replace(/\//gu, '\\')
+              if (windowsUnc) {
+                const host = decodeURIComponent(url.hostname)
+                return `\\\\${host}${value.replace(/\//gu, '\\')}`
+              }
+              return value || '/'
+            }
+            return {
+              workspacePath: toNativePath(workspaceUrlPath),
+              findingsPath: toNativePath(findingsUrlPath),
+            }
+          } catch {
+            return null
+          }
+        }
+
+        function promptForFinding(findingId) {
+          if (bindingMode === 'invalid') return null
+          const id = String(findingId)
+          const prompt = prompts.get(id)
+          if (typeof prompt !== 'string' || prompt.trim().length === 0) return null
+          if (bindingMode === 'empty') return prompt
+          const paths = resolveBindingPaths()
+          if (!paths) return prompt
+          const action = actions.get(id)
+          if (!action) return null
+          const callback = {
+            contract: 'better-harness-fix-output/v1',
+            workspacePath: paths.workspacePath,
+            findingsPath: paths.findingsPath,
+            findingId: id,
+            expectedRevision: action.expectedRevision,
+          }
+          return `${prompt}\n\n<better-harness-fix-output>\n${JSON.stringify(callback)}\n</better-harness-fix-output>`
+        }
+
+        const status = document.getElementById('copy-status')
+        const manualDialog = document.getElementById('manual-copy-dialog')
+        const manualText = document.getElementById('manual-copy-text')
+        const dialogTriggers = new Map()
+
+        function report(message, state) {
+          if (!status) return
+          status.textContent = message
+          status.dataset.state = state
+        }
+
+        function legacyCopy(prompt) {
+          const textarea = document.createElement('textarea')
+          textarea.value = prompt
+          textarea.setAttribute('readonly', '')
+          textarea.style.position = 'fixed'
+          textarea.style.opacity = '0'
+          document.body.append(textarea)
+          try {
+            textarea.select()
+            return document.execCommand('copy') === true
+          } catch {
+            return false
+          } finally {
+            textarea.remove()
+          }
+        }
+
+        function copied(trigger) {
+          report(labels.copySuccess, 'success')
+          if (trigger) {
+            const originalLabel = trigger.textContent
+            trigger.textContent = labels.copied
+            schedule(() => {
+              trigger.textContent = originalLabel || labels.copy
+            }, 1800)
+          }
+          return true
+        }
+
+        async function copyFinding(findingId, trigger) {
+          const prompt = promptForFinding(findingId)
+          if (typeof prompt !== 'string' || prompt.length === 0) {
+            report(labels.missingPrompt, 'error')
+            return false
+          }
+
+          try {
+            if (!navigator?.clipboard?.writeText) throw new Error('Clipboard API unavailable')
+            await navigator.clipboard.writeText(prompt)
+            return copied(trigger)
+          } catch {
+            if (legacyCopy(prompt)) return copied(trigger)
+          }
+
+          if (manualDialog && typeof manualDialog.showModal === 'function') {
+            dialogTriggers.set(manualDialog.id, trigger)
+            if (!manualDialog.open) manualDialog.showModal()
+          }
+          if (manualText) {
+            manualText.value = prompt
+            manualText.focus()
+            manualText.select()
+          }
+          report(labels.manualCopy, 'error')
+          return false
+        }
+
+        function openDialog(dialogId, trigger) {
+          const dialog = document.getElementById(dialogId)
+          if (!dialog || typeof dialog.showModal !== 'function') return false
+          dialogTriggers.set(dialogId, trigger)
+          dialog.showModal()
+          return true
+        }
+
+        function closeDialog(dialogId) {
+          const dialog = document.getElementById(dialogId)
+          if (!dialog || !dialog.open || typeof dialog.close !== 'function') return false
+          dialog.close()
+          return true
+        }
+
+        for (const trigger of document.querySelectorAll('[data-copy-finding]')) {
+          trigger.addEventListener('click', () => copyFinding(trigger.dataset.copyFinding, trigger))
+        }
+        for (const trigger of document.querySelectorAll('[data-view-finding-dialog]')) {
+          trigger.addEventListener('click', () => openDialog(trigger.dataset.viewFindingDialog, trigger))
+        }
+        for (const trigger of document.querySelectorAll('[data-close-finding-dialog]')) {
+          trigger.addEventListener('click', () => closeDialog(trigger.dataset.closeFindingDialog))
+        }
+        const interactiveDialogs = [
+          ...document.querySelectorAll('dialog[data-finding-dialog-id]'),
+          manualDialog,
+        ].filter(Boolean)
+        for (const dialog of interactiveDialogs) {
+          dialog.addEventListener('close', () => {
+            const trigger = dialogTriggers.get(dialog.id)
+            dialogTriggers.delete(dialog.id)
+            trigger?.focus()
+          })
+          dialog.addEventListener('click', (event) => {
+            if (event.target !== dialog) return
+            const rect = dialog.getBoundingClientRect()
+            const outside =
+              event.clientX < rect.left ||
+              event.clientX > rect.right ||
+              event.clientY < rect.top ||
+              event.clientY > rect.bottom
+            if (outside) closeDialog(dialog.id)
+          })
+        }
+
+        return { copyFinding, openDialog, closeDialog }
+      })({
+        document,
+        navigator,
+        location: globalThis.location,
+        labels: {
+          copy: '复制 AI 修复',
+          copied: '已复制',
+          copySuccess: '已复制，请粘贴到 Codex 输入框。',
+          manualCopy: '自动复制被阻止，请手动复制已选中的提示词。',
+          missingPrompt: '这个问题没有可用的 AI 修复提示词。',
+        },
+      })
+    </script>
+  </body>
+</html>

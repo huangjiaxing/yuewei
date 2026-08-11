@@ -1,7 +1,7 @@
 {
   "name": "refined-wechat-reader",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.6",
   "private": true,
   "description": "公众号阅读增强器：结构化目录导航与高清图片查看，专注提升微信公众号文章的阅读体验",
   "scripts": {
@@ -17,11 +17,15 @@
   },
   "dependencies": {
     "@wxt-dev/webextension-polyfill": "^1.0.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1",
+    "jszip": "^3.10.1",
     "linkify-it": "^5.0.0",
     "lodash-es": "^4.17.21",
     "qrcode": "^1.5.4",
     "reading-time-estimator": "^1.14.0",
     "tlds": "^1.258.0",
+    "turndown": "^7.2.4",
     "viewerjs": "^1.11.8",
     "vue": "^3.5.13",
     "webextension-polyfill": "^0.12.0"

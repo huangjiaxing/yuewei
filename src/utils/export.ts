@@ -1,0 +1,360 @@
+/**
+ * 文章导出工具模块
+ */
+import html2canvas from 'html2canvas'
+import { jsPDF } from 'jspdf'
+import JSZip from 'jszip'
+import TurndownService from 'turndown'
+
+/**
+ * 获取文章内容
+ */
+function getArticleContent(): HTMLElement | null {
+  return document.querySelector(`#js_content`)
+}
+
+/**
+ * 获取文章标题
+ */
+function getArticleTitle(): string {
+  const titleElement = document.querySelector(`#activity-name`)
+  return titleElement?.textContent?.trim() || `未命名文章`
+}
+
+/**
+ * 获取文章元信息
+ */
+function getArticleMetadata() {
+  const author = document.querySelector(`#js_name`)?.textContent?.trim() || `未知作者`
+  const publishTime = document.querySelector(`#publish_time`)?.textContent?.trim() || ``
+  return { author, publishTime }
+}
+
+/**
+ * 复制 Markdown 到剪贴板
+ */
+export async function copyMarkdownToClipboard(): Promise<void> {
+  const content = getArticleContent()
+  if (!content) {
+    throw new Error(`未找到文章内容`)
+  }
+
+  const turndownService = new TurndownService({
+    headingStyle: `atx`,
+    codeBlockStyle: `fenced`,
+  })
+
+  // 保留图片
+  turndownService.addRule(`images`, {
+    filter: `img`,
+    replacement: (content, node) => {
+      const img = node as HTMLImageElement
+      const src = img.getAttribute(`data-src`) || img.src
+      const alt = img.alt || ``
+      return `![${alt}](${src})`
+    },
+  })
+
+  const title = getArticleTitle()
+  const { author, publishTime } = getArticleMetadata()
+  const markdown = turndownService.turndown(content.innerHTML)
+
+  const fullMarkdown = `# ${title}
+
+> 作者: ${author}
+> 发布时间: ${publishTime}
+
+${markdown}
+`
+
+  await navigator.clipboard.writeText(fullMarkdown)
+  console.log(`Markdown 已复制到剪贴板`)
+}
+
+/**
+ * 导出 Markdown 文件
+ */
+export async function exportMarkdown(): Promise<void> {
+  const content = getArticleContent()
+  if (!content) {
+    throw new Error(`未找到文章内容`)
+  }
+
+  const turndownService = new TurndownService({
+    headingStyle: `atx`,
+    codeBlockStyle: `fenced`,
+  })
+
+  turndownService.addRule(`images`, {
+    filter: `img`,
+    replacement: (content, node) => {
+      const img = node as HTMLImageElement
+      const src = img.getAttribute(`data-src`) || img.src
+      const alt = img.alt || ``
+      return `![${alt}](${src})`
+    },
+  })
+
+  const title = getArticleTitle()
+  const { author, publishTime } = getArticleMetadata()
+  const markdown = turndownService.turndown(content.innerHTML)
+
+  const fullMarkdown = `# ${title}
+
+> 作者: ${author}
+> 发布时间: ${publishTime}
+
+${markdown}
+`
+
+  const blob = new Blob([fullMarkdown], { type: `text/markdown;charset=utf-8` })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement(`a`)
+  a.href = url
+  a.download = `${sanitizeFilename(title)}.md`
+  a.click()
+  URL.revokeObjectURL(url)
+  console.log(`Markdown 文件已导出`)
+}
+
+/**
+ * 导出 Markdown ZIP（包含图片）
+ */
+export async function exportMarkdownZip(): Promise<void> {
+  const content = getArticleContent()
+  if (!content) {
+    throw new Error(`未找到文章内容`)
+  }
+
+  const zip = new JSZip()
+  const images: Array<{ filename: string, url: string }> = []
+  const imageFolder = zip.folder(`images`)!
+
+  // 收集图片
+  const imgElements = content.querySelectorAll(`img`)
+  const imagePromises: Array<Promise<void>> = []
+
+  imgElements.forEach((img, index) => {
+    const src = img.getAttribute(`data-src`) || img.src
+    if (src && (src.startsWith(`http://`) || src.startsWith(`https://`))) {
+      const ext = getImageExtension(src)
+      const filename = `image_${index + 1}.${ext}`
+      images.push({ filename, url: src })
+
+      const promise = fetch(src)
+        .then(res => res.blob())
+        .then(blob => imageFolder.file(filename, blob))
+        .catch((err) => {
+          console.error(`下载图片失败: ${src}`, err)
+        })
+      imagePromises.push(promise)
+    }
+  })
+
+  // 等待所有图片下载完成
+  await Promise.all(imagePromises)
+
+  // 生成 Markdown
+  const turndownService = new TurndownService({
+    headingStyle: `atx`,
+    codeBlockStyle: `fenced`,
+  })
+
+  let imageIndex = 0
+  turndownService.addRule(`images`, {
+    filter: `img`,
+    replacement: (content, node) => {
+      const img = node as HTMLImageElement
+      const src = img.getAttribute(`data-src`) || img.src
+      const alt = img.alt || ``
+
+      // 如果是远程图片，使用本地路径
+      if (src && (src.startsWith(`http://`) || src.startsWith(`https://`))) {
+        const localImage = images[imageIndex]
+        imageIndex++
+        return `![${alt}](images/${localImage.filename})`
+      }
+
+      return `![${alt}](${src})`
+    },
+  })
+
+  const title = getArticleTitle()
+  const { author, publishTime } = getArticleMetadata()
+  const markdown = turndownService.turndown(content.innerHTML)
+
+  const fullMarkdown = `# ${title}
+
+> 作者: ${author}
+> 发布时间: ${publishTime}
+
+${markdown}
+`
+
+  zip.file(`${sanitizeFilename(title)}.md`, fullMarkdown)
+
+  // 生成 ZIP 文件
+  const blob = await zip.generateAsync({ type: `blob` })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement(`a`)
+  a.href = url
+  a.download = `${sanitizeFilename(title)}.zip`
+  a.click()
+  URL.revokeObjectURL(url)
+  console.log(`Markdown ZIP 已导出`)
+}
+
+/**
+ * 导出 PDF
+ */
+export async function exportPDF(): Promise<void> {
+  const content = getArticleContent()
+  if (!content) {
+    throw new Error(`未找到文章内容`)
+  }
+
+  const title = getArticleTitle()
+
+  // 创建 PDF 实例
+  // eslint-disable-next-line new-cap
+  const pdf = new jsPDF({
+    orientation: `portrait`,
+    unit: `mm`,
+    format: `a4`,
+  })
+
+  const pageWidth = pdf.internal.pageSize.getWidth()
+  const pageHeight = pdf.internal.pageSize.getHeight()
+  const margin = 15
+
+  // 分片渲染，避免内存溢出
+  const canvas = await html2canvas(content, {
+    scale: 2,
+    useCORS: true,
+    logging: false,
+    backgroundColor: `#ffffff`,
+  })
+
+  const imgWidth = pageWidth - 2 * margin
+  const imgHeight = (canvas.height * imgWidth) / canvas.width
+  const pageContentHeight = pageHeight - 2 * margin
+
+  let heightLeft = imgHeight
+  let position = margin
+
+  // 第一页
+  const imgData = canvas.toDataURL(`image/jpeg`, 0.95)
+  pdf.addImage(imgData, `JPEG`, margin, position, imgWidth, imgHeight)
+  heightLeft -= pageContentHeight
+
+  // 分页
+  while (heightLeft > 0) {
+    position = heightLeft - imgHeight + margin
+    pdf.addPage()
+    pdf.addImage(imgData, `JPEG`, margin, position, imgWidth, imgHeight)
+    heightLeft -= pageContentHeight
+  }
+
+  pdf.save(`${sanitizeFilename(title)}.pdf`)
+  console.log(`PDF 已导出`)
+}
+
+/**
+ * 导出 HTML
+ */
+export async function exportHTML(): Promise<void> {
+  const content = getArticleContent()
+  if (!content) {
+    throw new Error(`未找到文章内容`)
+  }
+
+  const title = getArticleTitle()
+  const { author, publishTime } = getArticleMetadata()
+
+  // 收集样式
+  const styles: string[] = []
+  document.querySelectorAll(`style, link[rel="stylesheet"]`).forEach((styleElement) => {
+    if (styleElement.tagName === `STYLE`) {
+      styles.push(styleElement.textContent || ``)
+    }
+    else if (styleElement.tagName === `LINK`) {
+      const href = (styleElement as HTMLLinkElement).href
+      // 内联样式表需要手动获取
+      fetch(href)
+        .then(res => res.text())
+        .then(css => styles.push(css))
+        .catch(() => { /* 忽略加载失败的样式 */ })
+    }
+  })
+
+  const html = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${title}</title>
+  <style>
+    body {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+    .article-header {
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eee;
+    }
+    .article-title {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .article-meta {
+      font-size: 14px;
+      color: #666;
+    }
+    ${styles.join(`\n`)}
+  </style>
+</head>
+<body>
+  <div class="article-header">
+    <h1 class="article-title">${title}</h1>
+    <div class="article-meta">
+      <span>作者: ${author}</span>
+      <span style="margin-left: 20px;">发布时间: ${publishTime}</span>
+    </div>
+  </div>
+  <div class="article-content">
+    ${content.innerHTML}
+  </div>
+</body>
+</html>
+`
+
+  const blob = new Blob([html], { type: `text/html;charset=utf-8` })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement(`a`)
+  a.href = url
+  a.download = `${sanitizeFilename(title)}.html`
+  a.click()
+  URL.revokeObjectURL(url)
+  console.log(`HTML 文件已导出`)
+}
+
+/**
+ * 清理文件名中的非法字符
+ */
+function sanitizeFilename(filename: string): string {
+  return filename.replace(/[/\\?%*:|"<>]/g, `_`).substring(0, 200)
+}
+
+/**
+ * 从 URL 中获取图片扩展名
+ */
+function getImageExtension(url: string): string {
+  const match = url.match(/\.(jpg|jpeg|png|gif|webp|bmp|svg)/i)
+  return match ? match[1].toLowerCase() : `jpg`
+}

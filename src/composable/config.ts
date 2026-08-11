@@ -1,5 +1,6 @@
 import type { Settings } from '../types'
 import { onMounted, onUnmounted, ref } from 'vue'
+import { storage } from 'wxt/utils/storage'
 
 export const defaultSettings: Settings = {
   tocWidth: 280, // 目录宽度
