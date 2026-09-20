@@ -58,6 +58,15 @@ export function buildTocTree(headings: HTMLElement[]): TocItem[] {
     })
   }
 
+  // 层级压缩：把实际出现的层级值映射为从 1 开始的连续整数，
+  // 消除因标签跳跃（如只有 H1 和 H3，缺少 H2）产生的空洞。
+  // 例如 [1,3,3,3] → [1,2,2,2]，[2,4,6] → [1,2,3]。
+  const uniqueLevels = [...new Set(items.map(i => i.level))].sort((a, b) => a - b)
+  const levelMap = new Map(uniqueLevels.map((l, idx) => [l, idx + 1]))
+  items.forEach((item) => {
+    item.level = levelMap.get(item.level) ?? item.level
+  })
+
   // 构建树结构
   const root: TocItem[] = []
   const stack: TocItem[] = []

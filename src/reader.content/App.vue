@@ -9,7 +9,7 @@ import { useSettings } from '../composable/config'
 import { addClass, createElement, findHeadings, removeClass, scrollToElement, toggleClass } from '../utils/dom'
 import { copyMarkdownToClipboard, exportHTML, exportMarkdown, exportMarkdownZip, exportPDF } from '../utils/export'
 import { getReadingPosition } from '../utils/storage'
-import { findVisualHeadings } from '../utils/visualHeadings'
+import { findVisualHeadings, VISUAL_LEVEL_ATTR } from '../utils/visualHeadings'
 import { destroyImageViewer, initImageViewer } from './imageViewer'
 import { destroyLinkifier, initLinkifier } from './linkifier'
 import { destroyScrollObserver, initScrollObserver } from './observer'
@@ -93,11 +93,42 @@ function buildToc() {
     settings.value.maxLevel,
   )
 
-  // 回退：秀米/壹伴等排版器产出的正文没有 h1-h6，标题靠字号+颜色+加粗表达，
-  // 这类文章语义识别取不到任何标题，改用视觉特征识别。
-  if (headingElements.length === 0) {
-    console.log(`未找到语义标题(h1-h6)，尝试按视觉特征识别`)
-    headingElements = findVisualHeadings(articleContainer, settings.value.maxLevel)
+  // 视觉标题识别：无论语义标题是否存在都运行一次。
+  //
+  // 微信文章有三种排版模式：
+  //   1. 纯语义：作者用 h1-h6 标明层级，直接可用。
+  //   2. 纯视觉：秀米/壹伴等排版器产出的正文无 h 标签，
+  //      标题靠字号+颜色+加粗表达，语义识别取不到任何标题。
+  //   3. 混排：h3 作小节（如"1、大仓组织形式"），
+  //      视觉大字号 p/div 作章节（如"Harness工程实践"），
+  //      两种标记同时存在。
+  //
+  // findVisualHeadings 只扫描 p/section/div，不与 h1-h6 重叠。
+  // 候选不足 2 项时返回 []，不引入噪声。
+  // 将两组合并后，buildTocTree 的层级压缩会统一编号：
+  //   视觉 20px → visual-L1，视觉 17px → visual-L2，H3 → tag-L3
+  //   压缩后 [1,2,3]，章节/小节/子小节三层结构自动形成。
+  const visualHeadings = findVisualHeadings(articleContainer, settings.value.maxLevel)
+  if (visualHeadings.length > 0) {
+    // 混排时把视觉标题的层级锚定到语义层级范围内：
+    //   visual L1 → minSemanticLevel + 1
+    //   visual L2 → minSemanticLevel + 2
+    //   ...
+    // 例如语义层级为 [H1=1, H3=3]，视觉 20px（L1）得到 level=2，
+    // 恰好填补 H1→H3 之间的空隙，压缩后形成 L1/L2/L3 三层。
+    // 纯视觉模式（无语义标题）不进此分支，层级保持原值。
+    if (headingElements.length > 0) {
+      const minSemanticLevel = Math.min(
+        ...headingElements.map(h => Number.parseInt(h.tagName.substring(1), 10)),
+      )
+      for (const vh of visualHeadings) {
+        const vl = Number.parseInt(vh.getAttribute(VISUAL_LEVEL_ATTR) || `1`, 10)
+        vh.setAttribute(VISUAL_LEVEL_ATTR, String(minSemanticLevel + vl))
+      }
+    }
+    const semanticCount = headingElements.length
+    headingElements = [...headingElements, ...visualHeadings]
+    console.log(`[混合模式] 语义标题 ${semanticCount} 个 + 视觉标题 ${visualHeadings.length} 个`)
   }
 
   if (headingElements.length === 0) {

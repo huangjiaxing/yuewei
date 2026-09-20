@@ -77,6 +77,19 @@ export function toggleClass(
 }
 
 /**
+ * 语义标题文本长度上限。
+ * 超过此长度的 h 标签通常是被编辑器误标记为标题的正文段落。
+ */
+const MAX_SEMANTIC_HEADING_LENGTH = 50
+
+/**
+ * 以这些标点结尾的文本是完整句子，不应作为标题。
+ * 包含全角/半角冒号：以冒号结尾的 h 标签通常是「某某功能包括：」之类的正文引导句，
+ * 而非标题（与 visualHeadings.ts 的视觉候选过滤不同，那边放开了冒号）。
+ */
+const SEMANTIC_SENTENCE_END = /[。，；！？,;!?：:]$/
+
+/**
  * 查找文章中的所有标题元素
  * @param container 容器元素，默认为document.body
  * @param minLevel 最小标题级别
@@ -97,19 +110,26 @@ export function findHeadings(
     // 获取所有标题元素
     const headings = Array.from(container.querySelectorAll(selectors))
 
-    // 过滤掉空白的标题元素和嵌套在列表项中的标题
     return headings.filter((heading) => {
-      // 获取文本内容并去除空格
       const text = heading.textContent?.trim() || ``
 
-      // 检查标题是否有实际内容
-      const hasContent = text.length > 0
+      // 过滤空白标题
+      if (!text)
+        return false
 
-      // 检查标题是否嵌套在列表项中
-      const isNestedInListItem = !!heading.closest(`li`)
+      // 过滤嵌套在列表项中的标题
+      if (heading.closest(`li`))
+        return false
 
-      // 只保留有内容且不在列表项中的标题
-      return hasContent && !isNestedInListItem
+      // 过滤看起来是正文段落的 h 标签：
+      // 文章编辑器（如壹伴、秀米）有时把加粗的说明段落标为 h3，
+      // 这类元素通常比真正的标题长得多，或者以句子终止符结尾。
+      if (text.length > MAX_SEMANTIC_HEADING_LENGTH)
+        return false
+      if (SEMANTIC_SENTENCE_END.test(text))
+        return false
+
+      return true
     }) as HTMLElement[]
   }
   catch (error) {
