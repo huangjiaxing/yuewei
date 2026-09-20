@@ -26,3 +26,4 @@ web-ext.config.ts
 *.sw?
 # Claude session artifacts
 .claude/
+.playwright-mcp/
