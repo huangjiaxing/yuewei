@@ -586,6 +586,13 @@ function toggleTocPanel() {
   }
 }
 async function restorePanelState() {
+  // 无目录时默认折叠，且不写入 storage，避免影响有目录文章的用户偏好
+  if (itemList.value.length === 0) {
+    if (tocContainerRef.value) {
+      addClass(tocContainerRef.value, `wechat-toc-minimized`)
+    }
+    return
+  }
   const isMinimized = await storage.getItem(`local:wechat-toc-minimized`)
   if (isMinimized) {
     minimizeTocPanel()
