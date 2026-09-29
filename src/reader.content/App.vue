@@ -585,7 +585,7 @@ function toggleTocPanel() {
     minimizeTocPanel()
   }
 }
-async function restorePanelState() {
+function restorePanelState() {
   // 无目录时默认折叠，且不写入 storage，避免影响有目录文章的用户偏好
   if (itemList.value.length === 0) {
     if (tocContainerRef.value) {
@@ -593,13 +593,8 @@ async function restorePanelState() {
     }
     return
   }
-  const isMinimized = await storage.getItem(`local:wechat-toc-minimized`)
-  if (isMinimized) {
-    minimizeTocPanel()
-  }
-  else {
-    expandTocPanel()
-  }
+  // 有目录内容时默认展开，忽略历史偏好（用户在其他文章手动收起不应影响新文章的初始状态）
+  expandTocPanel()
 }
 // 内部组件
 const TocItemList = defineComponent({
