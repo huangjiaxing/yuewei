@@ -119,6 +119,10 @@ pnpm lint
 
 欢迎提交 Issue 与 Pull Request，详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
+## 致谢
+
+本项目参考了部分同类公众号阅读增强插件，在其思路的基础上，结合个人使用习惯与偏好进行了二次开发。感谢这些开源项目的作者与社区，提供了宝贵的灵感与参考。
+
 ## License
 
 [MIT](./LICENSE)
