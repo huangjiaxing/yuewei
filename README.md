@@ -9,7 +9,7 @@
 
 > 名字取自「阅读」的「阅」与「微信」的「微」，也暗合《阅微草堂笔记》的雅致。
 
-基于 [WXT](https://wxt.dev/) + [Vue 3](https://vuejs.org/) 构建，支持 Chrome 与 Firefox。
+基于 [WXT](https://wxt.dev/) + [Vue 3](https://vuejs.org/) 构建，支持 Chrome 及 Edge、360、QQ、搜狗等 Chromium 内核浏览器。
 
 > 🌐 官网：<https://huangjiaxing.github.io/yuewei/>
 
@@ -51,20 +51,14 @@
 
 暂未上架，敬请期待。也可按下方步骤手动安装。
 
-### 手动安装（Chrome）
+### 手动安装（Chrome / 国产浏览器）
 
 1. 从 [Releases](https://github.com/huangjiaxing/yuewei/releases/latest) 下载 `yuewei-*-chrome.zip`
 2. 解压到本地任意目录
-3. 打开 Chrome 扩展管理页 `chrome://extensions/`
-4. 开启右上角「开发者模式」
-5. 点击「加载已解压的扩展程序」，选择解压后的目录
+3. 打开扩展管理页并开启「开发者模式」（Chrome 为 `chrome://extensions/`，Edge 为 `edge://extensions/`）
+4. 点击「加载已解压的扩展程序」，选择解压后的目录
 
-### 手动安装（Firefox）
-
-1. 从 [Releases](https://github.com/huangjiaxing/yuewei/releases/latest) 下载 `yuewei-*-firefox.zip`
-2. 解压到本地任意目录
-3. 打开 `about:debugging#/runtime/this-firefox`
-4. 点击「临时载入附加组件」，选择解压目录下的 `manifest.json`
+> 360 安全浏览器、360 极速浏览器、QQ 浏览器、搜狗浏览器、UC 浏览器、Edge 等均为 Chromium 内核，安装方式与 Chrome 相同，可直接使用本扩展的 Chrome 版。
 
 ## 开发
 
@@ -72,19 +66,14 @@
 # 安装依赖
 pnpm install
 
-# 开发模式（Chrome）
+# 开发模式
 pnpm dev
-
-# 开发模式（Firefox）
-pnpm dev:firefox
 
 # 构建
 pnpm build
-pnpm build:firefox
 
 # 打包为 zip
 pnpm zip
-pnpm zip:firefox
 
 # 类型检查
 pnpm compile
@@ -99,8 +88,8 @@ pnpm lint
 
 1. 更新 `package.json` 中的 `version`
 2. 提交并打 tag（如 `git tag v1.0.6`），推送 tag
-3. 触发 `release-workflow` 自动构建 Chrome / Firefox 的 zip，并发布到 GitHub Release
-4. 将生成的 zip 上传到 Chrome 商店 / Firefox 附加组件商店即可
+3. 触发 `release-workflow` 自动构建 zip，并发布到 GitHub Release
+4. 将生成的 zip 上传到 Chrome 商店即可；国产 Chromium 内核浏览器可直接使用该 zip
 
 修改 `docs/` 下的文件并推送到 `main`，官网（GitHub Pages）会自动更新。
 
