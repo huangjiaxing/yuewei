@@ -1,9 +1,9 @@
 {
-  "name": "refined-wechat-reader",
+  "name": "yuewei",
   "type": "module",
   "version": "1.0.6",
   "private": true,
-  "description": "公众号阅读增强器：结构化目录导航与高清图片查看，专注提升微信公众号文章的阅读体验",
+  "description": "阅微 · 公众号阅读增强器：结构化目录、图片查看增强与舒适排版，专注提升微信公众号文章的阅读体验",
   "scripts": {
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox",

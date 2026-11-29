@@ -1,5 +1,12 @@
 # 更新日志
 
+## [未发布]
+
+### 品牌更名
+
+- 项目名由「Refined WeChat Reader / 公众号阅读增强器」更名为「阅微（yuewei）」。
+- 补充 LICENSE、CONTRIBUTING 与 Issue/PR 模板，README 全面重写为简体中文优先。
+
 ## [v1.0.0] - 2026-07-28
 
 首个版本，专注阅读增强，移除广告与 AI 相关能力。
