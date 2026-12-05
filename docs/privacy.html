@@ -7,36 +7,57 @@
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <style>
     :root {
-      --bg: #faf7f2; --bg-card: #ffffff; --ink: #2b2620; --ink-soft: #6b635a;
-      --accent: #b5442f; --border: #e8e1d8; --radius: 14px;
+      --wx-green: #07c160;
+      --wx-green-dark: #06ad56;
+      --wx-green-bg: #e8f8ef;
+      --wx-link: #576b95;
+      --wx-text: #191919;
+      --wx-text-2: #888888;
+      --wx-text-3: #b2b2b2;
+      --wx-bg: #f7f7f7;
+      --wx-card: #ffffff;
+      --wx-border: #ededed;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
-      background: var(--bg); color: var(--ink); line-height: 1.8; -webkit-font-smoothing: antialiased;
+      background: var(--wx-bg); color: var(--wx-text); line-height: 1.8; -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--wx-link); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
-    header { padding: 32px 0 8px; }
-    header a.back { font-size: 14px; color: var(--ink-soft); }
-    h1 { font-size: 28px; font-weight: 800; margin: 8px 0 4px; letter-spacing: 1px; }
-    .meta { font-size: 13px; color: var(--ink-soft); margin-bottom: 32px; }
-    article { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; margin-bottom: 40px; }
-    h2 { font-size: 19px; margin: 28px 0 12px; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--wx-green); color: #fff; }
+    .nav { display: flex; align-items: center; height: 56px; gap: 12px; }
+    .nav img { width: 26px; height: 26px; border-radius: 5px; }
+    .nav .name { font-size: 16px; font-weight: 600; letter-spacing: 1px; }
+    .page-head { padding: 40px 0 8px; }
+    .page-head .back { font-size: 14px; color: var(--wx-text-2); }
+    h1 { font-size: 26px; font-weight: 700; margin: 6px 0 4px; }
+    .meta { font-size: 13px; color: var(--wx-text-2); margin-bottom: 28px; }
+    article { background: var(--wx-card); border: 1px solid var(--wx-border); border-radius: 12px; padding: 36px 40px; margin-bottom: 40px; }
+    h2 { font-size: 18px; margin: 28px 0 12px; padding-left: 12px; border-left: 3px solid var(--wx-green); line-height: 1.4; }
     h2:first-child { margin-top: 0; }
-    p, li { font-size: 15px; color: var(--ink); }
+    p, li { font-size: 15px; color: #353535; }
     ul { margin: 8px 0 8px 20px; }
     li { margin-bottom: 6px; }
-    footer { padding: 24px 0 48px; text-align: center; color: var(--ink-soft); font-size: 13px; }
+    code { background: var(--wx-green-bg); color: var(--wx-green-dark); padding: 2px 8px; border-radius: 4px; font-size: 13px; }
+    footer { padding: 24px 0 48px; text-align: center; color: var(--wx-text-3); font-size: 13px; }
+    @media (max-width: 640px) { article { padding: 28px 22px; } }
   </style>
 </head>
 <body>
-  <header class="wrap">
+  <header>
+    <div class="wrap nav">
+      <img src="./assets/icon128.png" alt="阅微图标">
+      <span class="name">阅微 · yuewei</span>
+    </div>
+  </header>
+
+  <div class="wrap page-head">
     <a class="back" href="./index.html">← 返回首页</a>
     <h1>隐私政策</h1>
-    <div class="meta">阅微（yuewei）浏览器扩展 · 更新日期：2026-11-29</div>
-  </header>
+    <div class="meta">更新日期：2026-11-29</div>
+  </div>
 
   <article class="wrap">
     <h2>概述</h2>
