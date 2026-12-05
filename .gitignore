@@ -27,3 +27,14 @@ web-ext.config.ts
 # Claude session artifacts
 .claude/
 .playwright-mcp/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Test coverage
+coverage/
+
+# Local configuration
+*.local
