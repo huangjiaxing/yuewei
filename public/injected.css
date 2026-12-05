@@ -64,7 +64,7 @@ body.wre-dark-mode #meta_content * {
 }
 /* 链接使用柔和的青绿色 */
 body.wre-dark-mode #js_content a {
-  color: #6cb6a3 !important;
+  color: #7fa8d9 !important;
 }
 /* 图片降低亮度，减少夜间刺眼 */
 body.wre-dark-mode #js_content img {

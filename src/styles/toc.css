@@ -5,16 +5,16 @@
 
 /* :host 让 token 在整个 shadow root 内（包括 qrcode 卡片等兄弟元素）都可继承 */
 :host {
-  --wre-accent: #5b9a6f;
-  --wre-accent-strong: #47845b;
-  --wre-accent-soft: #eef5ef;
-  --wre-accent-softer: #f6faf6;
-  --wre-surface: #fcfdfc;
-  --wre-border: #edf1ed;
-  --wre-text: #3a413c;
-  --wre-text-heading: #545c55;
-  --wre-text-muted: #79827b;
-  --wre-text-faint: #9aa39c;
+  --wre-accent: #07c160;
+  --wre-accent-strong: #06ad56;
+  --wre-accent-soft: #e8f8ef;
+  --wre-accent-softer: #f2fbf6;
+  --wre-surface: #ffffff;
+  --wre-border: #ededed;
+  --wre-text: #191919;
+  --wre-text-heading: #353535;
+  --wre-text-muted: #888888;
+  --wre-text-faint: #b2b2b2;
   --wre-radius: 8px;
   --wre-ease: cubic-bezier(0.4, 0, 0.2, 1);
   --wre-toc-gutter: 16px;
@@ -23,33 +23,33 @@
 
 @media (prefers-color-scheme: dark) {
   :host {
-    --wre-accent: #7fb894;
-    --wre-accent-strong: #96c9a8;
-    --wre-accent-soft: rgba(127, 184, 148, 0.14);
-    --wre-accent-softer: rgba(127, 184, 148, 0.08);
-    --wre-surface: #222623;
-    --wre-border: #333934;
-    --wre-text: #e2e6e3;
-    --wre-text-heading: #c3cbc5;
-    --wre-text-muted: #a6b0a8;
-    --wre-text-faint: #7c857e;
+    --wre-accent: #07c160;
+    --wre-accent-strong: #2bb26b;
+    --wre-accent-soft: rgba(7, 193, 96, 0.16);
+    --wre-accent-softer: rgba(7, 193, 96, 0.1);
+    --wre-surface: #1f1f1f;
+    --wre-border: #2f2f2f;
+    --wre-text: #e8e8e8;
+    --wre-text-heading: #f0f0f0;
+    --wre-text-muted: #a8a8a8;
+    --wre-text-faint: #808080;
   }
 }
 
 /* 设计 token：集中管理配色 / 圆角 / 缓动，暗色模式统一覆写 */
 .wechat-toc-container {
   /* 淡绿色主色阶 */
-  --wre-accent: #5b9a6f;
-  --wre-accent-strong: #47845b;
-  --wre-accent-soft: #eef5ef;
-  --wre-accent-softer: #f6faf6;
+  --wre-accent: #07c160;
+  --wre-accent-strong: #06ad56;
+  --wre-accent-soft: #e8f8ef;
+  --wre-accent-softer: #f2fbf6;
   /* 中性色 */
-  --wre-surface: #fcfdfc;
-  --wre-border: #edf1ed;
-  --wre-text: #3a413c;
-  --wre-text-heading: #545c55; /* 一级标题：柔和不压黑 */
-  --wre-text-muted: #79827b;
-  --wre-text-faint: #9aa39c; /* 深层级次要标题，兼顾素雅与可读 */
+  --wre-surface: #ffffff;
+  --wre-border: #ededed;
+  --wre-text: #191919;
+  --wre-text-heading: #353535; /* 一级标题：柔和不压黑 */
+  --wre-text-muted: #888888;
+  --wre-text-faint: #b2b2b2; /* 深层级次要标题，兼顾素雅与可读 */
   /* 结构 */
   --wre-radius: 8px;
   --wre-ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -74,7 +74,7 @@
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans',
     'Helvetica Neue', sans-serif;
   color: var(--wre-text);
-  box-shadow: 1px 0 24px rgba(60, 90, 68, 0.06);
+  box-shadow: 1px 0 24px rgba(7, 193, 96, 0.06);
   overflow: hidden;
   transition:
     transform 0.35s var(--wre-ease),
@@ -86,7 +86,7 @@
   right: 0;
   border-right: none;
   border-left: 1px solid var(--wre-border);
-  box-shadow: -1px 0 24px rgba(60, 90, 68, 0.06);
+  box-shadow: -1px 0 24px rgba(7, 193, 96, 0.06);
 }
 /* 阅读进度指示器 */
 .wechat-toc-progress-bar {
@@ -325,7 +325,7 @@
   width: 300px;
   background: var(--wre-surface);
   border: 1px solid var(--wre-border);
-  box-shadow: 0 6px 24px rgba(60, 90, 68, 0.12);
+  box-shadow: 0 6px 24px rgba(7, 193, 96, 0.12);
   padding: 12px 14px;
   border-radius: var(--wre-radius);
   font-size: 13px;
@@ -494,7 +494,7 @@
 }
 
 .wechat-toc-list::-webkit-scrollbar-thumb {
-  background-color: #d6ddd7;
+  background-color: #d9d9d9;
   border-radius: 3px;
 }
 
@@ -517,16 +517,16 @@
 /* 暗色模式支持：仅覆写 token，其余样式自动继承 */
 @media (prefers-color-scheme: dark) {
   .wechat-toc-container {
-    --wre-accent: #7fb894;
-    --wre-accent-strong: #96c9a8;
-    --wre-accent-soft: rgba(127, 184, 148, 0.14);
-    --wre-accent-softer: rgba(127, 184, 148, 0.08);
-    --wre-surface: #222623;
-    --wre-border: #333934;
-    --wre-text: #e2e6e3;
-    --wre-text-heading: #c3cbc5; /* 一级标题：柔和不刺眼 */
-    --wre-text-muted: #a6b0a8;
-    --wre-text-faint: #7c857e;
+    --wre-accent: #07c160;
+    --wre-accent-strong: #2bb26b;
+    --wre-accent-soft: rgba(7, 193, 96, 0.16);
+    --wre-accent-softer: rgba(7, 193, 96, 0.1);
+    --wre-surface: #1f1f1f;
+    --wre-border: #2f2f2f;
+    --wre-text: #e8e8e8;
+    --wre-text-heading: #f0f0f0; /* 一级标题：柔和不刺眼 */
+    --wre-text-muted: #a8a8a8;
+    --wre-text-faint: #808080;
     box-shadow: -1px 0 24px rgba(0, 0, 0, 0.3);
   }
 
@@ -535,7 +535,7 @@
   }
 
   .wechat-toc-list::-webkit-scrollbar-thumb {
-    background-color: #414841;
+    background-color: #3a3a3a;
   }
 
   .wechat-toc-list::-webkit-scrollbar-thumb:hover {
@@ -553,8 +553,8 @@
   background: var(--wre-surface);
   border: 1px solid var(--wre-border);
   box-shadow:
-    0 2px 8px rgba(60, 90, 68, 0.08),
-    0 6px 20px rgba(60, 90, 68, 0.1);
+    0 2px 8px rgba(7, 193, 96, 0.08),
+    0 6px 20px rgba(7, 193, 96, 0.1);
   border-radius: 12px;
   z-index: 1000;
   display: flex;
@@ -569,8 +569,8 @@
 .wechat-toc-qrcode-container:hover {
   transform: translateY(-1px);
   box-shadow:
-    0 4px 12px rgba(60, 90, 68, 0.1),
-    0 10px 28px rgba(60, 90, 68, 0.14);
+    0 4px 12px rgba(7, 193, 96, 0.1),
+    0 10px 28px rgba(7, 193, 96, 0.14);
 }
 .wechat-toc-qrcode-container.is-right {
   right: unset;
@@ -655,8 +655,8 @@
   border: 1px solid var(--wre-border);
   border-radius: 8px;
   box-shadow:
-    0 2px 8px rgba(60, 90, 68, 0.08),
-    0 8px 24px rgba(60, 90, 68, 0.12);
+    0 2px 8px rgba(7, 193, 96, 0.08),
+    0 8px 24px rgba(7, 193, 96, 0.12);
   padding: 4px;
   display: flex;
   flex-direction: column;
@@ -708,7 +708,7 @@
   background: var(--wre-surface);
   border: 1px solid var(--wre-border);
   border-radius: 8px;
-  box-shadow: 0 6px 24px rgba(60, 90, 68, 0.14);
+  box-shadow: 0 6px 24px rgba(7, 193, 96, 0.14);
   color: var(--wre-text);
   font-size: 14px;
   z-index: 100000;
