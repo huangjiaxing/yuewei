@@ -31,6 +31,44 @@ function getArticleMetadata() {
 }
 
 /**
+ * 强制加载文章中的懒加载图片（将 data-src 写入 src），并等待全部加载完成。
+ * 公众号图片默认懒加载：src 是灰色占位图，真实地址在 data-src，
+ * 只有滚动到视口附近才会被替换。若在截图前不处理，html2canvas 会截到占位图。
+ */
+async function loadLazyImages(content: HTMLElement): Promise<void> {
+  const images = Array.from(content.querySelectorAll<HTMLImageElement>(`img`))
+
+  const tasks = images.map((img) => {
+    const dataSrc = img.getAttribute(`data-src`)
+    if (dataSrc) {
+      img.src = dataSrc
+      img.removeAttribute(`data-src`)
+    }
+
+    // 已加载完成则直接返回
+    if (img.complete && img.naturalWidth > 0) {
+      return Promise.resolve()
+    }
+
+    // 等待加载，最多 8 秒；超时或失败不再阻塞导出
+    return new Promise<void>((resolve) => {
+      const done = () => resolve()
+      const timer = setTimeout(done, 8000)
+      img.addEventListener(`load`, () => {
+        clearTimeout(timer)
+        done()
+      }, { once: true })
+      img.addEventListener(`error`, () => {
+        clearTimeout(timer)
+        done()
+      }, { once: true })
+    })
+  })
+
+  await Promise.all(tasks)
+}
+
+/**
  * 复制 Markdown 到剪贴板
  */
 export async function copyMarkdownToClipboard(): Promise<void> {
@@ -227,6 +265,9 @@ export async function exportPDF(): Promise<void> {
   const pageHeight = pdf.internal.pageSize.getHeight()
   const margin = 15
 
+  // 先加载懒加载图片，避免未滚动的图片渲染成灰色占位图
+  await loadLazyImages(content)
+
   // 分片渲染，避免内存溢出
   const canvas = await html2canvas(content, {
     scale: 2,
@@ -285,6 +326,12 @@ export async function exportHTML(): Promise<void> {
         .then(css => styles.push(css))
         .catch(() => { /* 忽略加载失败的样式 */ })
     }
+  })
+
+  // 将懒加载图片的 data-src 写入 src，避免导出 HTML 中图片为灰色占位图
+  content.querySelectorAll<HTMLImageElement>(`img[data-src]`).forEach((img) => {
+    img.src = img.getAttribute(`data-src`) || img.src
+    img.removeAttribute(`data-src`)
   })
 
   const html = `<!DOCTYPE html>
