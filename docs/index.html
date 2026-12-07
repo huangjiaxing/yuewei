@@ -126,6 +126,12 @@
     .steps li { margin-bottom: 10px; font-size: 16px; color: #353535; }
     .steps code { background: var(--wx-green-bg); color: var(--wx-green-dark); padding: 2px 8px; border-radius: 4px; font-size: 14px; }
 
+    /* 截图展示 */
+    .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .shots figure { margin: 0; }
+    .shots img { width: 100%; border: 1px solid var(--wx-border); border-radius: 8px; display: block; }
+    .shots figcaption { text-align: center; font-size: 13px; color: var(--wx-text-2); margin-top: 8px; }
+
     footer { background: #fff; border-top: 1px solid var(--wx-border); padding: 32px 0 48px; text-align: center; }
     footer .links { display: flex; gap: 24px; justify-content: center; margin-bottom: 12px; font-size: 14px; }
     footer p { font-size: 13px; color: var(--wx-text-3); }
@@ -134,6 +140,7 @@
       .hero h1 { font-size: 28px; }
       .doc, .steps { padding: 28px 22px; }
       .nav .links { display: none; }
+      .shots { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -202,6 +209,23 @@
           <h3>阅读辅助</h3>
           <p>预计阅读时间、一键返回顶部、自动保存阅读进度。</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2 class="section-title">效果预览</h2>
+      <p class="section-sub">目录导航与图片查看的实际效果</p>
+      <div class="shots">
+        <figure>
+          <img src="./assets/chrome-sample-1.png" alt="结构化目录导航效果" loading="lazy">
+          <figcaption>结构化目录导航</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/chrome-sample-2.png" alt="图片查看增强效果" loading="lazy">
+          <figcaption>图片查看增强</figcaption>
+        </figure>
       </div>
     </div>
   </section>
