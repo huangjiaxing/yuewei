@@ -328,11 +328,34 @@ export async function exportHTML(): Promise<void> {
     }
   })
 
-  // 将懒加载图片的 data-src 写入 src，避免导出 HTML 中图片为灰色占位图
-  content.querySelectorAll<HTMLImageElement>(`img[data-src]`).forEach((img) => {
-    img.src = img.getAttribute(`data-src`) || img.src
-    img.removeAttribute(`data-src`)
-  })
+  // 下载所有图片并内联为 base64，同时解决两个问题：
+  // 1) 懒加载：data-src 才是真实地址，src 是灰色占位图
+  // 2) 防盗链：导出后在本地打开，Referer 非法会导致图床返回占位图
+  const imgElements = Array.from(content.querySelectorAll<HTMLImageElement>(`img`))
+  await Promise.all(imgElements.map(async (img) => {
+    const raw = img.getAttribute(`data-src`) || img.currentSrc || img.src || ``
+    if (!/^https?:\/\//.test(raw)) {
+      return
+    }
+    try {
+      const resp = await fetch(raw, { mode: `cors` })
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`)
+      }
+      const blob = await resp.blob()
+      const dataUrl = await blobToDataUrl(blob)
+      img.setAttribute(`src`, dataUrl)
+    }
+    catch (err) {
+      console.warn(`图片内联失败，回退到原地址: ${raw}`, err)
+      img.setAttribute(`src`, raw)
+    }
+    finally {
+      img.removeAttribute(`data-src`)
+      img.removeAttribute(`data-srcset`)
+      img.removeAttribute(`srcset`)
+    }
+  }))
 
   const html = `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -389,6 +412,18 @@ export async function exportHTML(): Promise<void> {
   a.click()
   URL.revokeObjectURL(url)
   console.log(`HTML 文件已导出`)
+}
+
+/**
+ * 将 Blob 转为 data URL（base64）。
+ */
+function blobToDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result as string)
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(blob)
+  })
 }
 
 /**
