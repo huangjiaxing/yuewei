@@ -1,11 +1,29 @@
 # 更新日志
 
-## [未发布]
+## [v1.1.0] - 2026-12-08
 
-### 品牌更名
+### 🎨 微信风格
 
-- 项目名由「Refined WeChat Reader / 公众号阅读增强器」更名为「阅微（yuewei）」。
-- 补充 LICENSE、CONTRIBUTING 与 Issue/PR 模板，README 全面重写为简体中文优先。
+- 插件配色统一为微信品牌绿（#07C160），目录面板、设置弹窗、注入样式全面对齐微信公众号的视觉语言。
+- 官网落地页与隐私政策改为微信风格（绿色顶栏、白卡片、公众号式排版，SVG 图标）。
+
+### 🌐 官网与文档
+
+- 新增 GitHub Pages 官网，包含完整使用说明与隐私政策，随 `docs/` 变更自动部署。
+- README 补充完整「使用说明」章节（快速开始、目录、图片、排版、设置项）。
+- 新增隐私政策页（Chrome 商店审核必填）。
+- 项目由「Refined WeChat Reader」更名为「阅微（yuewei）」，补齐 LICENSE、CONTRIBUTING 与 Issue/PR 模板。
+
+### 🐛 修复
+
+- 修复导出 PDF 时未滚动到的图片显示灰色占位图（懒加载未处理）。
+- 修复导出 HTML 时图片灰色占位图与图床防盗链问题（改为下载图片内联 base64）。
+
+### 🔧 工程与定位
+
+- 移除 Firefox 支持，聚焦 Chrome 及 Edge、360、QQ、搜狗等 Chromium 内核浏览器。
+- 发布流程自动化：打 tag 自动构建 zip 并发布 GitHub Release。
+- 修复 pnpm supply-chain 误报导致的构建失败，统一 git hooks 为 simple-git-hooks。
 
 ## [v1.0.0] - 2026-07-28
 
