@@ -20,10 +20,13 @@ export default defineConfig({
       }
     })(),
     permissions: [`storage`],
+    // 仅暴露内容脚本需注入到宿主页面的 3 个资源，且限定到公众号域名（最小权限原则）。
+    // 其余 *.png / *.svg / *.css / *.js 通配已移除：图标不参与页面上下文，
+    // reader.css 由 WXT 单独生成带 use_dynamic_url 的记录。
     web_accessible_resources: [
       {
-        resources: [`*.png`, `*.svg`, `*.css`, `*.js`, `wechat-linkifier-injected.js`, `up-to-top.js`],
-        matches: [`<all_urls>`],
+        resources: [`injected.css`, `up-to-top.js`, `wechat-linkifier-injected.js`],
+        matches: [`https://mp.weixin.qq.com/*`],
       },
     ],
   }),

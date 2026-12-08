@@ -1,5 +1,13 @@
 # 更新日志
 
+## [v1.1.2] - 2026-12-08
+
+### 🔒 商店审核修复
+
+- 收窄 `web_accessible_resources`：仅暴露内容脚本实际注入宿主页面的 `injected.css`、`up-to-top.js`、`wechat-linkifier-injected.js`，并将匹配范围从 `<all_urls>` 限定为 `https://mp.weixin.qq.com/*`。
+- 移除 `*.png` / `*.svg` / `*.css` / `*.js` 通配声明：图标不参与页面上下文，`reader.css` 由构建工具单独生成带 `use_dynamic_url` 的记录。
+- 功能与 v1.1.0 一致，仅权限与资源暴露面变更。
+
 ## [v1.1.1] - 2026-12-08
 
 ### 🔒 商店审核修复
