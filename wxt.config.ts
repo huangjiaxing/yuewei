@@ -19,7 +19,7 @@ export default defineConfig({
         128: `/icon/icon128${suffix}.png`,
       }
     })(),
-    permissions: [`storage`, `tabs`],
+    permissions: [`storage`],
     web_accessible_resources: [
       {
         resources: [`*.png`, `*.svg`, `*.css`, `*.js`, `wechat-linkifier-injected.js`, `up-to-top.js`],
