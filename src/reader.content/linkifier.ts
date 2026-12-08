@@ -158,7 +158,7 @@ function processTextNodes(element: Element): void {
     url: string
   }
 
-  const nodesToReplace: { node: Text, html: string }[] = []
+  const nodesToReplace: { node: Text, fragment: DocumentFragment }[] = []
 
   // 遍历所有文本节点
   while (walker.nextNode()) {
@@ -169,10 +169,6 @@ function processTextNodes(element: Element): void {
     const matches = linkifier.match(text) as LinkifyMatch[] | null
 
     if (matches && matches.length > 0) {
-      // 如果找到链接，创建替换HTML
-      let lastIndex = 0
-      let html = ``
-
       // 过滤只保留http/https链接
       const validMatches = matches.filter(match => isValidHttpUrl(match.url))
 
@@ -180,36 +176,40 @@ function processTextNodes(element: Element): void {
         continue // 如果没有有效链接，跳过此节点
       }
 
-      validMatches.forEach((match: LinkifyMatch) => {
-        // 添加链接前的文本
-        html += text.slice(lastIndex, match.index)
+      // 用 DOM API 构造替换内容，而非拼接 HTML 字符串后 innerHTML。
+      // 正文文本可能包含尖括号（微信把 < 存为 &lt;，textContent 取出时已解码），
+      // 拼进 innerHTML 会被解析成真实标签，造成注入。
+      const fragment = document.createDocumentFragment()
+      let lastIndex = 0
 
-        // 添加链接HTML，使用最小的内联样式
-        html += `<a href="${match.url}" target="_blank" rel="noopener noreferrer" class="linkified" style="${LINK_INLINE_STYLE}">${match.text}</a>`
+      validMatches.forEach((match: LinkifyMatch) => {
+        // 链接前的纯文本，用文本节点插入，不参与 HTML 解析
+        fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)))
+
+        const anchor = document.createElement(`a`)
+        anchor.href = match.url
+        anchor.textContent = match.text
+        anchor.target = `_blank`
+        anchor.rel = `noopener noreferrer`
+        anchor.className = `linkified`
+        anchor.setAttribute(`style`, LINK_INLINE_STYLE)
+        fragment.appendChild(anchor)
 
         lastIndex = match.lastIndex
       })
 
       // 添加最后一个链接后的文本
-      html += text.slice(lastIndex)
+      fragment.appendChild(document.createTextNode(text.slice(lastIndex)))
 
       // 将此节点添加到替换列表
-      nodesToReplace.push({ node: textNode, html })
+      nodesToReplace.push({ node: textNode, fragment })
     }
   }
 
   // 替换文本节点
-  nodesToReplace.forEach(({ node, html }) => {
-    const temp = document.createElement(`div`)
-    temp.innerHTML = html
-
+  nodesToReplace.forEach(({ node, fragment }) => {
     const parent = node.parentElement
     if (parent) {
-      const fragment = document.createDocumentFragment()
-      while (temp.firstChild) {
-        fragment.appendChild(temp.firstChild)
-      }
-
       parent.replaceChild(fragment, node)
     }
   })
