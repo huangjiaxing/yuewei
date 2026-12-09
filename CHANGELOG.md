@@ -1,5 +1,13 @@
 # 更新日志
 
+## [未发布]
+
+### 🛍️ 上架 Chrome 应用商店
+
+- 阅微已上架 Chrome 应用商店：<https://chromewebstore.google.com/detail/%E9%98%85%E5%BE%AE/deafjcphlnhdhpandibilanjjbakcieo>
+- README 与官网（GitHub Pages）安装章节改为「商店安装优先，手动安装保留」，补充商店安装步骤与 Edge 从其他应用商店安装的说明。
+- 官网首屏主按钮由「下载 Chrome 版」改为「从 Chrome 应用商店安装」。
+
 ## [v1.1.3] - 2026-12-08
 
 ### 🔒 商店审核修复

@@ -98,9 +98,21 @@
 
 ## 安装
 
-### 浏览器商店
+> 推荐从 Chrome 应用商店安装，可自动获取后续更新。
 
-暂未上架，敬请期待。也可按下方步骤手动安装。
+### Chrome 应用商店（推荐）
+
+<a href="https://chromewebstore.google.com/detail/%E9%98%85%E5%BE%AE/deafjcphlnhdhpandibilanjjbakcieo" target="_blank" rel="noopener">
+  <img src="https://img.shields.io/badge/Chrome_应用商店-安装阅微-07c160.svg" alt="Chrome 应用商店安装阅微">
+</a>
+
+1. 打开 [Chrome 应用商店 · 阅微](https://chromewebstore.google.com/detail/%E9%98%85%E5%BE%AE/deafjcphlnhdhpandibilanjjbakcieo)
+2. 点击「添加至 Chrome」
+3. 在弹窗中确认「添加扩展程序」
+
+安装完成后打开任意微信公众号文章即可生效，扩展会随商店版本自动更新。
+
+> Edge 用户也可直接从 Chrome 应用商店安装（需在 `edge://extensions/` 中允许来自其他应用商店的扩展）。
 
 ### 手动安装（Chrome / 国产浏览器）
 
@@ -140,7 +152,7 @@ pnpm lint
 1. 更新 `package.json` 中的 `version`
 2. 提交并打 tag（如 `git tag v1.0.6`），推送 tag
 3. 触发 `release-workflow` 自动构建 zip，并发布到 GitHub Release
-4. 将生成的 zip 上传到 Chrome 商店即可；国产 Chromium 内核浏览器可直接使用该 zip
+4. 将生成的 zip 上传到 Chrome 应用商店更新已上架版本；国产 Chromium 内核浏览器可直接使用该 zip 手动安装
 
 修改 `docs/` 下的文件并推送到 `main`，官网（GitHub Pages）会自动更新。
 
