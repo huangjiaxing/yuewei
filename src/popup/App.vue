@@ -390,10 +390,10 @@ function showMessage(message: string, isError: boolean = false) {
         </div>
         <div class="feature-text">
           <div class="feature-title">
-            智能目录导航
+            目录导航
           </div>
           <div class="feature-desc">
-            自动提取文章标题，快速定位和跳转，提升长文阅读效率
+            自动提取标题层级生成目录，点击跳转、滚动跟随高亮，长文不再靠 Ctrl+F
           </div>
         </div>
       </li>
@@ -407,10 +407,25 @@ function showMessage(message: string, isError: boolean = false) {
         </div>
         <div class="feature-text">
           <div class="feature-title">
-            图片查看增强
+            查看高清原图
           </div>
           <div class="feature-desc">
-            优化图片浏览体验，支持缩放查看，让阅读更流畅
+            点击图片直接加载微信原图，滚轮缩放到 1:1 看清截图里的每一行小字
+          </div>
+        </div>
+      </li>
+      <li class="feature-item">
+        <div class="feature-icon">
+          <svg class="svg-icon" viewBox="0 0 24 24">
+            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+          </svg>
+        </div>
+        <div class="feature-text">
+          <div class="feature-title">
+            多格式导出
+          </div>
+          <div class="feature-desc">
+            一键导出 Markdown、Markdown ZIP、PDF 或 HTML，图片一起带走
           </div>
         </div>
       </li>
@@ -422,10 +437,10 @@ function showMessage(message: string, isError: boolean = false) {
         </div>
         <div class="feature-text">
           <div class="feature-title">
-            排版增强
+            排版微调
           </div>
           <div class="feature-desc">
-            支持衬线字体与两端对齐，打造更舒适的中文阅读排版
+            衬线字体、两端对齐、深色模式与字号行距调节，默认不干预原文样式
           </div>
         </div>
       </li>
@@ -441,6 +456,21 @@ function showMessage(message: string, isError: boolean = false) {
           </div>
           <div class="feature-desc">
             自动生成当前文章二维码，随手扫码转到手机继续阅读
+          </div>
+        </div>
+      </li>
+      <li class="feature-item">
+        <div class="feature-icon">
+          <svg class="svg-icon" viewBox="0 0 24 24">
+            <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+          </svg>
+        </div>
+        <div class="feature-text">
+          <div class="feature-title">
+            复制精简链接
+          </div>
+          <div class="feature-desc">
+            去掉 chksm、scene 等追踪参数，只留干净的分享链接
           </div>
         </div>
       </li>
@@ -477,60 +507,15 @@ function showMessage(message: string, isError: boolean = false) {
       <li class="feature-item">
         <div class="feature-icon">
           <svg class="svg-icon" viewBox="0 0 24 24">
-            <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" />
-          </svg>
-        </div>
-        <div class="feature-text">
-          <div class="feature-title">
-            深色 / 护眼模式
-          </div>
-          <div class="feature-desc">
-            一键切换深色阅读界面，夜间或长时间阅读更护眼
-          </div>
-        </div>
-      </li>
-      <li class="feature-item">
-        <div class="feature-icon">
-          <svg class="svg-icon" viewBox="0 0 24 24">
             <path d="M9 4v3h5v12h3V7h5V4H9zM3 12v3h3v4h3v-4h3v-3H3z" />
           </svg>
         </div>
         <div class="feature-text">
           <div class="feature-title">
-            字号与行距调节
+            阅读辅助
           </div>
           <div class="feature-desc">
-            自由调整正文字号与行距，找到最适合自己的阅读节奏
-          </div>
-        </div>
-      </li>
-      <li class="feature-item">
-        <div class="feature-icon">
-          <svg class="svg-icon" viewBox="0 0 24 24">
-            <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.494 4.494 0 0 1 9.5 14z" />
-          </svg>
-        </div>
-        <div class="feature-text">
-          <div class="feature-title">
-            目录搜索过滤
-          </div>
-          <div class="feature-desc">
-            在目录中输入关键词即时过滤，长文快速定位所需章节
-          </div>
-        </div>
-      </li>
-      <li class="feature-item">
-        <div class="feature-icon">
-          <svg class="svg-icon" viewBox="0 0 24 24">
-            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
-          </svg>
-        </div>
-        <div class="feature-text">
-          <div class="feature-title">
-            图片一键下载
-          </div>
-          <div class="feature-desc">
-            放大查看图片时一键下载高清原图，收藏保存更方便
+            预计阅读时间、自动保存阅读进度，重新打开时回到上次位置
           </div>
         </div>
       </li>

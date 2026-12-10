@@ -181,7 +181,9 @@ export async function exportMarkdownZip(): Promise<void> {
 
       const promise = fetch(src)
         .then(res => res.blob())
-        .then(blob => imageFolder.file(filename, blob))
+        .then((blob) => {
+          imageFolder.file(filename, blob)
+        })
         .catch((err) => {
           console.error(`下载图片失败: ${src}`, err)
         })

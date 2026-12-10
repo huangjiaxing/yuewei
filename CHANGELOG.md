@@ -2,6 +2,27 @@
 
 ## [未发布]
 
+### 📖 文案重写：按「3 个核心功能 + 辅助功能」重新组织
+
+- README、官网主页、扩展弹窗「功能介绍」统一改为以三个核心功能为主线：**目录导航**、**查看高清原图**、**多格式导出**。
+- 补上此前三处文案都遗漏的**多格式导出**功能说明：复制 Markdown / 导出 Markdown / Markdown ZIP / PDF / HTML 五种方式及各自适用场景，并说明懒加载图片、防盗链、`data-src` 等实现细节如何保证导出可用。
+- 「查看高清原图」写清技术原理：把微信图床地址末尾的尺寸档位（`/640`）替换为 `/0` 以加载原图，可缩放到 1:1 查看真实像素。
+- 「排版增强」由一级功能降级为辅助功能「排版微调」，并强调默认不干预原文样式。
+- 首页首屏标题改为「读得进去，看得清，留得下」，功能卡片由 6 张并列改为 3 张核心大卡（痛点 + 解法 + 要点）+ 辅助功能小卡。
+- 新增此前未记录的功能：「复制精简链接」。
+- 官网、扩展弹窗与 `manifest` / `package.json` 的 description 同步更新为「目录导航、查看高清原图、多格式导出」。
+
+### 🖼️ 截图更新
+
+- README 与官网效果预览换用新截图：`sample-menu-export.png`（目录导航 + 二维码 + 导出入口）、`sample-image.png`（点击查看原图）。
+- 移除旧的 `chrome-sample-1/2.png`（含 `assets/1280尺寸/` 与 `docs/assets/` 下的副本）。
+
+### 🛠️ 类型修复
+
+- 安装 `@types/turndown`，补全 `export.ts` 中 Turndown 规则回调的隐式 `any` 类型。
+- 导出菜单按钮统一按 `HTMLButtonElement` 处理，修复 `disabled` 属性不存在的报错；`JSZip.file()` 回调改为不返回值，消除 `Promise<void | JSZip>` 类型不匹配。
+- `pnpm compile` 现无类型错误。
+
 ### 🛍️ 上架 Chrome 应用商店
 
 - 阅微已上架 Chrome 应用商店：<https://chromewebstore.google.com/detail/%E9%98%85%E5%BE%AE/deafjcphlnhdhpandibilanjjbakcieo>

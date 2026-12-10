@@ -454,7 +454,7 @@ function closeExportMenu() {
 }
 async function handleExportMenuClick(e: Event) {
   const target = e.target as HTMLElement
-  const button = target.closest(`.wechat-toc-export-menu-item`) as HTMLElement
+  const button = target.closest(`.wechat-toc-export-menu-item`) as HTMLButtonElement
   if (!button)
     return
 
